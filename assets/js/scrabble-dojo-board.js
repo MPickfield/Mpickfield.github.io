@@ -119,13 +119,56 @@
       }
     }
 
+    function ensureBoardSpacer() {
+      var wrap = app.els.boardWrap;
+      if (!wrap) return null;
+      if (app.boardSpacer && app.boardSpacer.parentNode === wrap) return app.boardSpacer;
+      var doc = wrap.ownerDocument || (typeof document !== 'undefined' ? document : null);
+      if (!doc) return null;
+      var spacer = doc.createElement('div');
+      spacer.className = 'board-spacer';
+      spacer.setAttribute('aria-hidden', 'true');
+      wrap.insertBefore(spacer, wrap.firstChild);
+      app.boardSpacer = spacer;
+      return spacer;
+    }
+
+    function syncViewFromScroll() {
+      var wrap = app.els.boardWrap;
+      var v = app.boardView;
+      if (!wrap || typeof wrap.scrollLeft !== 'number') return;
+      if (!wrap.scrollWidth && !wrap.scrollHeight) return;
+      v.x = -wrap.scrollLeft;
+      v.y = -wrap.scrollTop;
+    }
+
+    function bindBoardScroll() {
+      var wrap = app.els.boardWrap;
+      if (!wrap || wrap._dojoScrollBound) return;
+      if (typeof wrap.addEventListener !== 'function') return;
+      wrap.addEventListener('scroll', function () {
+        var v = app.boardView;
+        if (!v.initialized) return;
+        syncViewFromScroll();
+      }, { passive: true });
+      wrap._dojoScrollBound = true;
+    }
+
     function applyBoardView() {
       var board = app.els.board;
       if (!board) return;
       var v = app.boardView;
-      board.style.transform =
-        'translate(' + v.x.toFixed(2) + 'px, ' + v.y.toFixed(2) + 'px) scale(' +
-        v.zoom.toFixed(4) + ')';
+      board.style.transform = 'scale(' + v.zoom.toFixed(4) + ')';
+      var spacer = ensureBoardSpacer();
+      if (spacer) {
+        spacer.style.width = Math.max(1, v.naturalWidth * v.zoom).toFixed(2) + 'px';
+        spacer.style.height = Math.max(1, v.naturalHeight * v.zoom).toFixed(2) + 'px';
+      }
+      var wrap = app.els.boardWrap;
+      if (wrap) {
+        wrap.scrollLeft = Math.max(0, -v.x);
+        wrap.scrollTop = Math.max(0, -v.y);
+      }
     }
 
     function layoutBoardView(reset) {
@@ -144,6 +187,7 @@
       }
       if (!available || available < 1) available = 280;
       if (!measureBoardGeometry()) return;
+      bindBoardScroll();
 
       var v = app.boardView;
       var oldWidth = v.viewportWidth;
@@ -188,6 +232,7 @@
       if (!app.boardView.initialized) layoutBoardView(false);
       var v = app.boardView;
       if (!v.initialized) return;
+      syncViewFromScroll();
       var rect = wrap.getBoundingClientRect();
       var px = clientX - rect.left;
       var py = clientY - rect.top;
@@ -217,6 +262,7 @@
     function ensureBoardCellVisible(cell) {
       var v = app.boardView;
       if (!v.initialized || !cell) return;
+      syncViewFromScroll();
       var row = parseInt(cell.getAttribute('data-row'), 10);
       var col = parseInt(cell.getAttribute('data-col'), 10);
       if (!isFinite(row) || !isFinite(col)) return;
@@ -678,9 +724,9 @@
       }
       if (app.drag || app.dragPending) return;
 
+      var touchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
       var meta = dragMetaForTarget(e.target);
       if (meta && meta.zone === 'board' && canStartDrag(meta)) {
-        var touch = e.pointerType === 'touch';
         var pending = {
           pointerId: e.pointerId,
           sourceEl: meta.el,
@@ -689,13 +735,13 @@
           startY: e.clientY,
           lastX: e.clientX,
           lastY: e.clientY,
-          longPress: touch,
+          longPress: touchLike,
           timer: null,
           pointerType: e.pointerType,
           board: true
         };
         app.dragPending = pending;
-        if (touch) {
+        if (touchLike) {
           pending.timer = setTimeout(function () {
             if (app.dragPending !== pending) return;
             if (!app.boardPointers[pending.pointerId]) return;
@@ -709,7 +755,7 @@
             );
           }, LONG_PRESS_MS);
         }
-      } else {
+      } else if (!touchLike) {
         app.boardPan = {
           pointerId: e.pointerId,
           lastX: e.clientX,
@@ -750,17 +796,19 @@
           if (pending.longPress && pending.timer) {
             clearTimeout(pending.timer);
             app.dragPending = null;
-            app.boardPan = {
-              pointerId: pending.pointerId,
-              lastX: e.clientX,
-              lastY: e.clientY,
-              startX: pending.startX,
-              startY: pending.startY,
-              moved: true
-            };
-            panBoardBy(dx, dy);
-            app.suppressClickUntil = Date.now() + 350;
-            e.preventDefault();
+            if (pending.pointerType === 'mouse') {
+              app.boardPan = {
+                pointerId: pending.pointerId,
+                lastX: e.clientX,
+                lastY: e.clientY,
+                startX: pending.startX,
+                startY: pending.startY,
+                moved: true
+              };
+              panBoardBy(dx, dy);
+              app.suppressClickUntil = Date.now() + 350;
+              e.preventDefault();
+            }
           } else {
             app.dragPending = null;
             startTileDrag(

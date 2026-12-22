@@ -19,14 +19,13 @@ body.dojo-page .wrapper {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 8px
 }
 
 body.dojo-page section {
   box-sizing: border-box;
   max-width: none;
   margin: 0;
-  padding: 12px;
 }
 
 body.dojo-page [hidden] {
@@ -787,16 +786,23 @@ body.dojo-page [hidden] {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  overflow: hidden;
+  overflow: auto;
   border: 1px solid #2b2b38;
   border-radius: 8px;
   background: #101018;
-  touch-action: none;
-  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
   cursor: grab;
+  -webkit-overflow-scrolling: touch;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  scrollbar-width: thin;
+  scrollbar-color: #33333f transparent;
+}
+
+.board-spacer {
+  display: block;
+  pointer-events: none;
 }
 
 .board-wrap:active {
@@ -805,6 +811,9 @@ body.dojo-page [hidden] {
 
 .scrabble-board {
   --cell: 28px;
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   grid-template-columns: repeat(15, var(--cell));
   grid-auto-rows: var(--cell);
@@ -1431,9 +1440,6 @@ body.is-tile-dragging {
 }
 
 @media (max-width: 340px) {
-  body.dojo-page .wrapper {
-    padding: 0 10px;
-  }
   .tile {
     width: 38px;
     height: 38px;
