@@ -172,15 +172,20 @@
 
           <div class="stage-panel" id="stage-3" role="region" aria-labelledby="stage-3-title" hidden>
             <div class="stage-heading">
-              <h2 id="stage-3-title">Best play on the board</h2>
+              <div class="stage-heading-row">
+                <h2 id="stage-3-title">Best play on the board</h2>
+                <span class="stage3-tries" id="stage3-tries" role="img" aria-label="0 of 3 tries used">
+                  <span class="stage3-try" aria-hidden="true"></span>
+                  <span class="stage3-try" aria-hidden="true"></span>
+                  <span class="stage3-try" aria-hidden="true"></span>
+                </span>
+              </div>
               <p class="stage-instructions">
                 Can you make the best Scrabble play over three rounds?
               </p>
             </div>
             <div class="stage3-status" id="stage3-status">
-              <span class="stage3-round">
-                Round <strong id="stage3-round">1</strong> of 3
-              </span>
+              <span class="sr-only" id="stage3-round">1</span>
               <span class="stage3-target" id="stage3-target" hidden>
                 Target <strong id="stage3-target-value">0</strong>
               </span>

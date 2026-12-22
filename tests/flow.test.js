@@ -99,6 +99,8 @@ test('Stage 2 stages and locks the best word, then enters Stage 3', async () => 
     assert.ok(visible(app, 'stage-3'));
     assert.equal(el(app, 'scrabble-board').children.length, 225);
     assert.equal(el(app, 'stage3-round').textContent, '1');
+    assert.equal(el(app, 'stage3-tries').querySelectorAll('.stage3-try.is-filled').length, 0);
+    assert.equal(el(app, 'stage3-tries').getAttribute('aria-label'), '0 of 3 tries used');
     assert.equal(el(app, 'stage3-target').hidden, true);
   } finally {
     await closeApp(app);
@@ -117,6 +119,7 @@ test('Stage 3 rounds, hints, summary, and completed-day reload', async () => {
     assert.equal(state.stages['3'].rounds[0].score, 4);
     assert.equal(state.stages['3'].rounds[0].word, 'HI');
     assert.equal(el(app, 'stage3-target-value').textContent, '27');
+    assert.equal(el(app, 'stage3-tries').querySelectorAll('.stage3-try.is-filled').length, 1);
     assert.match(el(app, 'stage3-result-target').textContent, /best word has a base score of 27/);
 
     click(app, 'btn-next-round-3');

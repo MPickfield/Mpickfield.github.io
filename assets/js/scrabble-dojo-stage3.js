@@ -209,7 +209,19 @@
     var ended = !!s3.endedBy;
 
     app.els.stage3Round.textContent = s3.round;
+    if (app.els.stage3Tries) {
+      var attemptsUsed = Math.max(0, s3.rounds ? s3.rounds.length : 0);
+      var triesDots = app.els.stage3Tries.querySelectorAll('.stage3-try');
+      for (var i = 0; i < triesDots.length; i++) {
+        triesDots[i].classList.toggle('is-filled', i < attemptsUsed);
+      }
+      app.els.stage3Tries.setAttribute(
+        'aria-label',
+        attemptsUsed + ' of 3 tries used'
+      );
+    }
     app.els.stage3Target.hidden = !s3.targetRevealed;
+    if (app.els.stage3Status) app.els.stage3Status.hidden = !s3.targetRevealed;
     app.els.stage3TargetValue.textContent = app.puzzle.stage3.target;
 
     app.els.stage3Input.hidden = locked || ended;

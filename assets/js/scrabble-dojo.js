@@ -540,6 +540,8 @@
 
     els.stage3 = byId('stage-3');
     els.stage3Round = byId('stage3-round');
+    els.stage3Tries = byId('stage3-tries');
+    els.stage3Status = byId('stage3-status');
     els.stage3Target = byId('stage3-target');
     els.stage3TargetValue = byId('stage3-target-value');
     els.boardWrap = byId('scrabble-board-wrap');
