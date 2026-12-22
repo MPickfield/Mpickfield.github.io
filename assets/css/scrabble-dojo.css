@@ -962,6 +962,17 @@ body.dojo-page [hidden] {
   box-shadow: inset 0 0 0 2px rgba(74, 222, 128, 0.45);
 }
 
+.scrabble-board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--word-outline, none);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
 .board-cell.is-drop-invalid {
   border-color: #ef4444;
   box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.45);

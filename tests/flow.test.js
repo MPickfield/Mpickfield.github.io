@@ -165,6 +165,29 @@ test('Stage 3 rounds, hints, summary, and completed-day reload', async () => {
   }
 });
 
+test('Stage 3 highlights completed words other than the seed', async () => {
+  const app = makeApp();
+  try {
+    await waitReady(app);
+    await startStage3(app);
+
+    placeStage3(app, [[9, 2, 'H']]);
+    assert.equal(cellAt(app, 9, 2).classList.contains('is-valid-word'), true);
+    assert.equal(cellAt(app, 9, 3).classList.contains('is-valid-word'), true);
+    assert.equal(cellAt(app, 9, 2).classList.contains('word-join-right'), true);
+    assert.equal(cellAt(app, 9, 3).classList.contains('word-join-left'), true);
+    assert.match(
+      el(app, 'scrabble-board').style.getPropertyValue('--word-outline'),
+      /data:image\/svg\+xml/
+    );
+    assert.equal(cellAt(app, 7, 3).classList.contains('is-valid-word'), false);
+    assert.equal(cellAt(app, 8, 3).classList.contains('is-valid-word'), false);
+    assert.equal(cellAt(app, 10, 3).classList.contains('is-valid-word'), false);
+  } finally {
+    await closeApp(app);
+  }
+});
+
 test('finding the best play ends Stage 3 and shows results', async () => {
   const app = makeApp();
   try {

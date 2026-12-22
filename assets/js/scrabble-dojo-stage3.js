@@ -26,6 +26,193 @@
     return !!(last && last.round === s3.round);
   }
 
+  function completedWordCells(seedBoard, placements, dict, boardSize) {
+    var marked = {};
+    if (!dict || typeof dict.has !== 'function') return marked;
+    if (!placements || !placements.length) return marked;
+    var combined = {};
+    Object.keys(seedBoard).forEach(function (key) {
+      combined[key] = seedBoard[key];
+    });
+    placements.forEach(function (p) {
+      combined[p.row + ',' + p.col] = p.letter;
+    });
+    var seen = {};
+    function markRun(id, coords) {
+      if (seen[id]) return;
+      seen[id] = true;
+      if (coords.length < 2) return;
+      var word = '';
+      var i;
+      for (i = 0; i < coords.length; i++) word += combined[coords[i]];
+      if (!dict.has(word)) return;
+      for (i = 0; i < coords.length; i++) marked[coords[i]] = true;
+    }
+    placements.forEach(function (p) {
+      var row = p.row;
+      var col = p.col;
+      var left = col;
+      while (left > 0 && combined[row + ',' + (left - 1)]) left--;
+      var right = col;
+      while (right < boardSize - 1 && combined[row + ',' + (right + 1)]) right++;
+      var hCoords = [];
+      for (var c = left; c <= right; c++) hCoords.push(row + ',' + c);
+      markRun('H:' + row + ':' + left, hCoords);
+
+      var up = row;
+      while (up > 0 && combined[(up - 1) + ',' + col]) up--;
+      var down = row;
+      while (down < boardSize - 1 && combined[(down + 1) + ',' + col]) down++;
+      var vCoords = [];
+      for (var r = up; r <= down; r++) vCoords.push(r + ',' + col);
+      markRun('V:' + col + ':' + up, vCoords);
+    });
+    return marked;
+  }
+
+  function simplifyOutlineLoop(points) {
+    var pts = points.slice();
+    var changed = true;
+    while (changed && pts.length > 3) {
+      changed = false;
+      var out = [];
+      for (var i = 0; i < pts.length; i++) {
+        var prev = pts[(i - 1 + pts.length) % pts.length];
+        var cur = pts[i];
+        var next = pts[(i + 1) % pts.length];
+        if (
+          (prev.x === cur.x && cur.x === next.x) ||
+          (prev.y === cur.y && cur.y === next.y)
+        ) {
+          changed = true;
+          continue;
+        }
+        out.push(cur);
+      }
+      if (out.length < 3) return pts;
+      pts = out;
+    }
+    return pts;
+  }
+
+  function traceWordOutlineLoops(wordCells) {
+    var cells = {};
+    Object.keys(wordCells).forEach(function (key) {
+      cells[key] = true;
+    });
+    var edgesByStart = {};
+    var edgeList = [];
+    function addEdge(x1, y1, x2, y2) {
+      var edge = { x1: x1, y1: y1, x2: x2, y2: y2, used: false };
+      var startKey = x1 + ',' + y1;
+      if (!edgesByStart[startKey]) edgesByStart[startKey] = [];
+      edgesByStart[startKey].push(edge);
+      edgeList.push(edge);
+    }
+    Object.keys(cells).forEach(function (key) {
+      var parts = key.split(',');
+      var r = Number(parts[0]);
+      var c = Number(parts[1]);
+      if (!cells[(r - 1) + ',' + c]) addEdge(c, r, c + 1, r);
+      if (!cells[r + ',' + (c + 1)]) addEdge(c + 1, r, c + 1, r + 1);
+      if (!cells[(r + 1) + ',' + c]) addEdge(c + 1, r + 1, c, r + 1);
+      if (!cells[r + ',' + (c - 1)]) addEdge(c, r + 1, c, r);
+    });
+    var dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    function dirIndex(dx, dy) {
+      for (var i = 0; i < dirs.length; i++) {
+        if (dirs[i][0] === dx && dirs[i][1] === dy) return i;
+      }
+      return 0;
+    }
+    var loops = [];
+    edgeList.forEach(function (first) {
+      if (first.used) return;
+      var loop = [];
+      var cur = first;
+      while (cur && !cur.used) {
+        cur.used = true;
+        loop.push({ x: cur.x1, y: cur.y1 });
+        var candidates = edgesByStart[cur.x2 + ',' + cur.y2] || [];
+        var inIdx = dirIndex(cur.x2 - cur.x1, cur.y2 - cur.y1);
+        var next = null;
+        var bestRank = 99;
+        for (var i = 0; i < candidates.length; i++) {
+          var cand = candidates[i];
+          if (cand.used) continue;
+          var outIdx = dirIndex(cand.x2 - cand.x1, cand.y2 - cand.y1);
+          var turn = (outIdx - inIdx + 4) % 4;
+          var rank = turn === 1 ? 0 : turn === 0 ? 1 : turn === 3 ? 2 : 3;
+          if (rank < bestRank) {
+            bestRank = rank;
+            next = cand;
+          }
+        }
+        cur = next;
+      }
+      if (loop.length >= 3) loops.push(simplifyOutlineLoop(loop));
+    });
+    return loops;
+  }
+
+  function wordOutlineImage(wordCells, boardSize) {
+    var loops = traceWordOutlineLoops(wordCells);
+    if (!loops.length) return '';
+    var pitch = 30;
+    var cell = 28;
+    var gap = pitch - cell;
+    var origin = 4 - 1;
+    var radius = 4;
+    var total = boardSize * cell + (boardSize - 1) * gap + 8;
+    var pathParts = [];
+    loops.forEach(function (loop) {
+      var pts = loop.map(function (p) {
+        return { x: origin + p.x * pitch, y: origin + p.y * pitch };
+      });
+      var n = pts.length;
+      var corners = [];
+      for (var i = 0; i < n; i++) {
+        var cur = pts[i];
+        var prev = pts[(i - 1 + n) % n];
+        var next = pts[(i + 1) % n];
+        var inDx = prev.x - cur.x;
+        var inDy = prev.y - cur.y;
+        var inLen = Math.hypot(inDx, inDy) || 1;
+        var outDx = next.x - cur.x;
+        var outDy = next.y - cur.y;
+        var outLen = Math.hypot(outDx, outDy) || 1;
+        corners.push({
+          cx: cur.x,
+          cy: cur.y,
+          sx: cur.x + (inDx / inLen) * radius,
+          sy: cur.y + (inDy / inLen) * radius,
+          ex: cur.x + (outDx / outLen) * radius,
+          ey: cur.y + (outDy / outLen) * radius
+        });
+      }
+      var first = corners[0];
+      pathParts.push('M ' + first.sx.toFixed(2) + ' ' + first.sy.toFixed(2));
+      for (var j = 0; j < n; j++) {
+        var corner = corners[j];
+        pathParts.push(
+          'Q ' + corner.cx.toFixed(2) + ' ' + corner.cy.toFixed(2) +
+          ' ' + corner.ex.toFixed(2) + ' ' + corner.ey.toFixed(2)
+        );
+        if (j < n - 1) {
+          var nextCorner = corners[j + 1];
+          pathParts.push('L ' + nextCorner.sx.toFixed(2) + ' ' + nextCorner.sy.toFixed(2));
+        }
+      }
+      pathParts.push('Z');
+    });
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '">' +
+      '<path d="' + pathParts.join(' ') +
+      '" fill="none" stroke="#4ade80" stroke-width="2" ' +
+      'stroke-linejoin="round" stroke-linecap="round"/></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
   function makeBoardTile(ctx, letter, extraClass) {
     var tile = document.createElement('span');
     tile.className = 'board-tile' + (extraClass ? ' ' + extraClass : '');
@@ -55,6 +242,18 @@
     s3.placements.forEach(function (p) {
       placedByKey[p.row + ',' + p.col] = p;
     });
+    var wordCells = completedWordCells(
+      seedBoard,
+      s3.placements,
+      app.dict,
+      ctx.R.BOARD_SIZE
+    );
+    var wordOutline = wordOutlineImage(wordCells, ctx.R.BOARD_SIZE);
+    if (wordOutline) {
+      boardEl.style.setProperty('--word-outline', wordOutline);
+    } else {
+      boardEl.style.removeProperty('--word-outline');
+    }
     var ghostByKey = {};
     if (s3.round === 3 && !s3.endedBy) {
       app.puzzle.stage3.hints.forEach(function (h) {
@@ -69,6 +268,13 @@
         var cell = document.createElement('button');
         cell.type = 'button';
         cell.className = 'board-cell' + (prem.cls ? ' ' + prem.cls : '');
+        if (wordCells[key]) {
+          cell.classList.add('is-valid-word');
+          if (wordCells[(row - 1) + ',' + col]) cell.classList.add('word-join-top');
+          if (wordCells[(row + 1) + ',' + col]) cell.classList.add('word-join-bottom');
+          if (wordCells[row + ',' + (col - 1)]) cell.classList.add('word-join-left');
+          if (wordCells[row + ',' + (col + 1)]) cell.classList.add('word-join-right');
+        }
         cell.dataset.row = String(row);
         cell.dataset.col = String(col);
         if (prem.label) cell.textContent = prem.label;
