@@ -103,7 +103,7 @@ body.dojo-page [hidden] {
 }
 
 .dojo-stage-bar {
-  padding: 12px 14px;
+  padding: 10px 14px;
   border: 1px solid #2b2b38;
   border-radius: 12px;
   background: #14141c;
@@ -111,56 +111,49 @@ body.dojo-page [hidden] {
 
 .stage-bar-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 8px;
+  gap: 12px;
 }
 
-.dojo-stage-progress {
-  color: #ddd;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.dojo-stage-progress strong {
-  color: #ffcc00;
-}
-
-.dojo-stage-label {
-  margin-left: 6px;
-  color: #999;
-  font-size: 13px;
-}
-
-.dojo-scoreboard {
+.stage-pills {
   display: flex;
-  gap: 14px;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stage-pill {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #1d1d2b;
+  overflow: hidden;
+}
+
+.stage-pill-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffcc00;
+  transition: width 0.25s ease;
+}
+
+.stage-total {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 8px;
   color: #999;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.dojo-scoreboard strong {
+.stage-total strong {
   color: #ffcc00;
-  font-size: 15px;
-}
-
-.progress-bar {
-  height: 8px;
-  border-radius: 6px;
-  background: #1d1d2b;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0;
-  border-radius: 6px;
-  background: #ffcc00;
-  transition: width 0.25s ease;
+  font-size: 16px;
 }
 
 .stage-panel {
@@ -857,44 +850,6 @@ body.dojo-page [hidden] {
   background: transparent;
   transform-origin: 0 0;
   will-change: transform;
-}
-
-.board-zoom-controls {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-}
-
-.board-zoom-controls button {
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid #33333f;
-  border-radius: 8px;
-  background: #1a1a26;
-  color: #eee;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition: background 0.12s ease, border-color 0.12s ease;
-}
-
-.board-zoom-controls button:hover {
-  background: #23232f;
-  border-color: #4a4a5a;
-}
-
-.board-zoom-controls button:focus-visible {
-  outline: 2px solid #ffcc00;
-  outline-offset: 2px;
-}
-
-.board-zoom-controls button .fas {
-  font-size: 13px;
-  line-height: 1;
-  vertical-align: middle;
 }
 
 .board-cell {

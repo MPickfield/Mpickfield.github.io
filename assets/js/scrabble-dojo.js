@@ -75,7 +75,6 @@
     isStage3Playable: isStage3Playable
   });
   var layoutBoardView = board.layoutBoardView;
-  var zoomBoardCenter = board.zoomBoardCenter;
   var ensureBoardCellVisible = board.ensureBoardCellVisible;
   var onListPointerDown = board.onListPointerDown;
   var onBoardPointerDown = board.onBoardPointerDown;
@@ -269,11 +268,14 @@
 
   function renderStageBar() {
     var game = app.game;
-    app.els.stageNumber.textContent = game.stage;
-    app.els.stageLabel.textContent = STAGE_TITLES[game.stage];
-    app.els.stageScore.textContent = Number(game.scores[String(game.stage)]) || 0;
     app.els.dailyTotal.textContent = totalScore();
-    app.els.progressFill.style.width = (overallProgress() * 100).toFixed(1) + '%';
+    var progress = overallProgress();
+    var fills = app.els.stagePills.querySelectorAll('.stage-pill-fill');
+    for (var i = 0; i < fills.length; i++) {
+      var fill = Math.max(0, Math.min(1, progress * 3 - i));
+      fills[i].style.width = (fill * 100).toFixed(1) + '%';
+    }
+    app.els.stagePills.setAttribute('aria-label', 'Stage ' + game.stage + ' of 3');
   }
 
   function render() {
@@ -493,11 +495,8 @@
     els.loading = byId('loading');
     els.loadError = byId('load-error');
     els.stageBar = byId('stage-bar');
-    els.stageNumber = byId('stage-number');
-    els.stageLabel = byId('stage-label');
-    els.stageScore = byId('stage-score');
+    els.stagePills = byId('stage-pills');
     els.dailyTotal = byId('daily-total');
-    els.progressFill = byId('progress-fill');
 
     els.stage1 = byId('stage-1');
     els.stage1FoundCount = byId('stage1-found-count');
@@ -546,9 +545,7 @@
     els.stage3TargetValue = byId('stage3-target-value');
     els.boardWrap = byId('scrabble-board-wrap');
     els.board = byId('scrabble-board');
-    els.btnBoardZoomOut = byId('btn-board-zoom-out');
     els.btnBoardZoomReset = byId('btn-board-zoom-reset');
-    els.btnBoardZoomIn = byId('btn-board-zoom-in');
     els.stage3Input = byId('stage3-input');
     els.rack3 = byId('rack-3');
     els.btnBackspace3 = byId('btn-backspace-3');
@@ -602,14 +599,8 @@
     app.els.btnBank3.addEventListener('click', askGiveUpStage3);
     app.els.btnGiveUp3.addEventListener('click', askGiveUpStage3);
 
-    app.els.btnBoardZoomOut.addEventListener('click', function () {
-      zoomBoardCenter(1 / 1.25);
-    });
     app.els.btnBoardZoomReset.addEventListener('click', function () {
       layoutBoardView(true);
-    });
-    app.els.btnBoardZoomIn.addEventListener('click', function () {
-      zoomBoardCenter(1.25);
     });
 
     [app.els.tray1, app.els.hand1, app.els.tray2, app.els.hand2, app.els.rack3].forEach(

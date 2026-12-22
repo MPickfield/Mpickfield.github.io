@@ -28,7 +28,7 @@ test('fresh day boots into Stage 1 and persists state', async () => {
   try {
     await waitReady(app);
     assert.ok(visible(app, 'stage-1'));
-    assert.equal(el(app, 'stage-label').textContent, 'Two-twos my word');
+    assert.equal(el(app, 'stage-pills').getAttribute('aria-label'), 'Stage 1 of 3');
     assert.equal(el(app, 'stage1-found-count').textContent, '0');
     assert.equal(el(app, 'stage1-total-count').textContent, '7');
     assert.equal(handLetters(app, 1).length, 7);
@@ -47,7 +47,7 @@ test('Stage 1 accepts, halved-scoring, and concedes into Stage 2', async () => {
     playWord(app, 1, 'EH');
     click(app, 'btn-play-1');
     assert.equal(el(app, 'stage1-found-count').textContent, '1');
-    assert.equal(el(app, 'stage-score').textContent, '5');
+    assert.equal(el(app, 'daily-total').textContent, '5');
     assert.deepStrictEqual(saved(app).stages['1'].found, ['EH']);
 
     playWord(app, 1, 'EH');
@@ -65,7 +65,7 @@ test('Stage 1 accepts, halved-scoring, and concedes into Stage 2', async () => {
     playWord(app, 1, 'ER');
     click(app, 'btn-play-1');
     assert.equal(saved(app).stages['1'].halvedWords[0], 'ER');
-    assert.equal(el(app, 'stage-score').textContent, '6');
+    assert.equal(el(app, 'daily-total').textContent, '6');
 
     click(app, 'btn-finish-1');
     assert.equal(visible(app, 'confirm-modal'), true);

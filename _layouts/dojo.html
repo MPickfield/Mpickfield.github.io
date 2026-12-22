@@ -46,17 +46,14 @@
 
           <div class="dojo-stage-bar" id="stage-bar" hidden>
             <div class="stage-bar-top">
-              <div class="dojo-stage-progress">
-                Stage <strong id="stage-number">1</strong> of 3
-                <span class="dojo-stage-label" id="stage-label">Two-twos my word</span>
+              <div class="stage-pills" id="stage-pills" role="img" aria-label="Stage 1 of 3">
+                <span class="stage-pill"><span class="stage-pill-fill"></span></span>
+                <span class="stage-pill"><span class="stage-pill-fill"></span></span>
+                <span class="stage-pill"><span class="stage-pill-fill"></span></span>
               </div>
-              <div class="dojo-scoreboard">
-                <span>Stage <strong id="stage-score">0</strong></span>
-                <span>Daily total <strong id="daily-total">0</strong></span>
+              <div class="stage-total">
+                <span>Total</span><strong id="daily-total">0</strong>
               </div>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="progress-fill"></div>
             </div>
           </div>
 
@@ -199,15 +196,6 @@
                   aria-label="Scrabble board"
                 ></div>
               </div>
-              <div class="board-zoom-controls" aria-label="Board zoom controls">
-                <button type="button" id="btn-board-zoom-out" aria-label="Zoom out">
-                  <i class="fas fa-minus" aria-hidden="true"></i>
-                </button>
-                <button type="button" id="btn-board-zoom-reset">Reset view</button>
-                <button type="button" id="btn-board-zoom-in" aria-label="Zoom in">
-                  <i class="fas fa-plus" aria-hidden="true"></i>
-                </button>
-              </div>
               <div id="stage3-input">
                 <div class="hand" id="rack-3" data-drop-zone="rack" aria-label="Your rack"></div>
                 <div class="dojo-controls">
@@ -221,11 +209,17 @@
                     <button type="button" id="btn-shuffle-3" aria-label="Shuffle rack">
                       <i class="fas fa-shuffle"></i>
                     </button>
+                    <button type="button" id="btn-board-zoom-reset" aria-label="Reset view" title="Reset view">
+                      <i class="fas fa-crosshairs" aria-hidden="true"></i>
+                    </button>
                   </div>
                   <div class="controls-row">
                     <button type="button" id="btn-lock-3" class="primary" disabled>
-                      Lock in!
+                      Play
                     </button>
+                  </div>
+                  <div class="controls-row" id="stage3-giveup-row">
+                    <button type="button" id="btn-give-up-3" class="danger">Give up</button>
                   </div>
                 </div>
               </div>
@@ -243,9 +237,6 @@
               <div class="controls-row secondary" id="stage3-result-secondary">
                 <button type="button" id="btn-bank-3">Bank score &amp; finish</button>
               </div>
-            </div>
-            <div class="controls-row" id="stage3-giveup-row">
-              <button type="button" id="btn-give-up-3" class="danger">Give up</button>
             </div>
           </div>
 
