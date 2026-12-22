@@ -1,0 +1,1627 @@
+{
+  "version": 1,
+  "scale": {
+    "1": {
+      "label": "Rough",
+      "description": "Low score or very few words found"
+    },
+    "2": {
+      "label": "Wobbly",
+      "description": "Some words found, but plenty slipped away"
+    },
+    "3": {
+      "label": "Solid",
+      "description": "Respectable showing"
+    },
+    "4": {
+      "label": "Great",
+      "description": "Strong showing, just short of every word"
+    },
+    "5": {
+      "label": "Perfect",
+      "description": "Use only when every two-letter word in the tray is found"
+    }
+  },
+  "words": {
+    "AA": {
+      "definition": "rough lava",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You erupted through that tray like AA lava!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That tray cooled like AA lava."
+        }
+      ]
+    },
+    "AB": {
+      "definition": "abdominal muscle",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You flexed your word AB muscles and crushed that tray!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Those misses gave my AB muscles a workout."
+        }
+      ]
+    },
+    "AD": {
+      "definition": "advertisement",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "No false AD here, every word was a genuine find!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That run was a hard AD to swallow."
+        }
+      ]
+    },
+    "AE": {
+      "definition": "one, in Scottish",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "AE for one and one for all, you found every word!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "One missed word is AE too many."
+        }
+      ]
+    },
+    "AG": {
+      "definition": "agriculture",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your word-harvesting AG skills yielded a bumper crop!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "That tray was a fallow field on the AG front."
+        }
+      ]
+    },
+    "AH": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "AH, the sweet sound of a tray conquered!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "AH, the sound of a close call."
+        }
+      ]
+    },
+    "AI": {
+      "definition": "a sloth",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were no slow AI sloth on that tray!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That run had all the pace of an AI sloth."
+        }
+      ]
+    },
+    "AL": {
+      "definition": "an East Indian tree",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your word list grew tall as an AL tree!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "A few leaves shook loose from that AL tree."
+        }
+      ]
+    },
+    "AM": {
+      "definition": "a form of be",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "AM I impressed? You bet your tiles!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "AM I worried? Only a little."
+        }
+      ]
+    },
+    "AN": {
+      "definition": "an indefinite article",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "AN impressive haul from a tiny tray!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "AN off day in the dojo."
+        }
+      ]
+    },
+    "AR": {
+      "definition": "the letter R",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were the AR of the tray, a real word pirate!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "AR you sure you didn't forget something?"
+        }
+      ]
+    },
+    "AS": {
+      "definition": "like",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Sharp As a blade!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Hard AS you tried, you still failed."
+        }
+      ]
+    },
+    "AT": {
+      "definition": "in the position of",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were AT the top of your game!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "A few words flew AT the board and missed."
+        }
+      ]
+    },
+    "AW": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "AW YA!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "AW, better luck next time."
+        }
+      ]
+    },
+    "AX": {
+      "definition": "a cutting tool",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You chopped through that like a sharp AX!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "That run took an AX to your score."
+        }
+      ]
+    },
+    "AY": {
+      "definition": "an affirmative vote",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "AY vote from every word, you found them all!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "AY or nay, guess today it's nay."
+        }
+      ]
+    },
+    "BA": {
+      "definition": "the soul",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You communed with your inner BA"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Your BA took a dent, but your word soul survives."
+        }
+      ]
+    },
+    "BE": {
+      "definition": "to exist",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "You were meant to BE a word ninja, every word found!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "You cannot BE perfect every tray."
+        }
+      ]
+    },
+    "BI": {
+      "definition": "bisexual",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "I can't BI-lieve you gottem all!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Did you try BI?"
+        }
+      ]
+    },
+    "BO": {
+      "definition": "a pal",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "With plays like that, I'll be your BO!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That round had some bad BO"
+        }
+      ]
+    },
+    "BY": {
+      "definition": "near",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You found them BY the bushel!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "A few slipped you BY..."
+        }
+      ]
+    },
+    "DA": {
+      "definition": "father",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "DA would pin that word haul on the fridge!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "DA says those misses build character."
+        }
+      ]
+    },
+    "DE": {
+      "definition": "of, in French",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "You found every word in a tour DE force!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That run was a tour DE farce."
+        }
+      ]
+    },
+    "DO": {
+      "definition": "to perform",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "You really DO know your two-letter words!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "You did what you could DO with that tray."
+        }
+      ]
+    },
+    "ED": {
+      "definition": "education",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Consider that tray an ED in word-finding!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That tray was a hard ED lesson."
+        }
+      ]
+    },
+    "EF": {
+      "definition": "the letter F",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "EF YA!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "What the EF was that?"
+        }
+      ]
+    },
+    "EH": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You made that look easy, EH?"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "That was a close one EH?"
+        }
+      ]
+    },
+    "EL": {
+      "definition": "an elevated train",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You ran through that like an express EL!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Those misses took the EL and left the station."
+        }
+      ]
+    },
+    "EM": {
+      "definition": "the letter M",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "EM is for Masterful you gott-EM all!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "EM, as in miss."
+        }
+      ]
+    },
+    "EN": {
+      "definition": "the letter N",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "The EN-tails you know your stuff!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "EN, as in Nope."
+        }
+      ]
+    },
+    "ER": {
+      "definition": "a hesitation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "ER, no hesitation, that was a great run!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "ER, that missed word caused some hesitation."
+        }
+      ]
+    },
+    "ES": {
+      "definition": "the letter S",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "ES as in Superb!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "ES, some of those Snuck away from you."
+        }
+      ]
+    },
+    "ET": {
+      "definition": "ate, in dialect",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You ET that one for breakfast!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "The tray almost ET you alive."
+        }
+      ]
+    },
+    "EW": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "EW, you won't forget this one!"
+        }
+      ]
+    },
+    "EX": {
+      "definition": "a former partner",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Are you an EX-pert?"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Your EX won't take you back with plays like that."
+        }
+      ]
+    },
+    "FA": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "FA, a perfect note to end a perfect run!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That run was a FA cry from fine."
+        }
+      ]
+    },
+    "FE": {
+      "definition": "a Hebrew letter",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "FE, fearless and fine!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "FE, that tray was fearsome."
+        }
+      ]
+    },
+    "GI": {
+      "definition": "a martial arts uniform",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "With plays like that you'll earn your GI in no time!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "You've got some training to do to earn your GI."
+        }
+      ]
+    },
+    "GO": {
+      "definition": "to move",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Way to GO!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "GO back to the drawing board!"
+        }
+      ]
+    },
+    "HA": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "HA! Nailed it!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "HA HA HA HA HA!"
+        }
+      ]
+    },
+    "HE": {
+      "definition": "a pronoun",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "HE shoots, HE scores, or rather, you do!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "HE who hesitates misses the two-letter word ~ ancient scrabble proverb."
+        }
+      ]
+    },
+    "HI": {
+      "definition": "a greeting",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "HI there word!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "HI! Didja forget something?"
+        }
+      ]
+    },
+    "HM": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "HM, I'm impressed!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Let's file that one under HM."
+        }
+      ]
+    },
+    "HO": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "HO, ho, you found a sleighful of words!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "HO hum, that tray was a tough nut."
+        }
+      ]
+    },
+    "ID": {
+      "definition": "part of the pysche",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "I bet that satisified your ID"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Perhaps your ID is left wanting..."
+        }
+      ]
+    },
+    "IF": {
+      "definition": "a condition",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "IF anyone could do it, it's you!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "IF only those missed words had shown up."
+        }
+      ]
+    },
+    "IN": {
+      "definition": "inside",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were IN the zone!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "You were IN it, just a few words short."
+        }
+      ]
+    },
+    "IS": {
+      "definition": "to exist",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "This IS what a perfect game looks like!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "This IS a tough tray, no two ways about it."
+        }
+      ]
+    },
+    "IT": {
+      "definition": "a pronoun",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You nailed IT!"
+        },
+        {
+          "rating": 4,
+          "tone": "failure",
+          "text": "You almost had IT."
+        }
+      ]
+    },
+    "JO": {
+      "definition": "a sweetheart",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "These words are your JO!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Tough JO, that one played hard to get."
+        }
+      ]
+    },
+    "KA": {
+      "definition": "a spiritual double",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your word KA was strong!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Your word KA took a knock."
+        }
+      ]
+    },
+    "KI": {
+      "definition": "a life force",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your KI was glowing with every find!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That tray drained your KI a little."
+        }
+      ]
+    },
+    "LA": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "LA LA LA, A perfect game can leave you singing!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "LA LA LA, guess you can't hit this note."
+        }
+      ]
+    },
+    "LI": {
+      "definition": "a Chinese unit of distance",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You went the full LI and then some!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "You missed by a LI, a tiny distance."
+        }
+      ]
+    },
+    "LO": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "LO and behold, every word found!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "LO, a few words stayed hidden."
+        }
+      ]
+    },
+    "MA": {
+      "definition": "mother",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "MA would be proud of that!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "MA says that tray was a rascal."
+        }
+      ]
+    },
+    "ME": {
+      "definition": "a pronoun",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "ME impressed? You bet!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "ME? I blame the tiles."
+        }
+      ]
+    },
+    "MI": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "MI MI MI, another note in your victory song!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "MI, can be a sour note too."
+        }
+      ]
+    },
+    "MM": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "MM, delicious, every word found!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "MM, missed a few."
+        }
+      ]
+    },
+    "MO": {
+      "definition": "a moment",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "Just a MO and you found em all!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Maybe you should have taken another MO."
+        }
+      ]
+    },
+    "MU": {
+      "definition": "a Greek letter",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "MU, your word game was in fine pitch!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Did you know MU is a greek letter?."
+        }
+      ]
+    },
+    "MY": {
+      "definition": "a possessive pronoun",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "MY, what a haul!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "MY, my, better luck next time!"
+        }
+      ]
+    },
+    "NA": {
+      "definition": "no, in Scottish",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "NA doubts, you know your words."
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "NA worries, that was a toughie."
+        }
+      ]
+    },
+    "NE": {
+      "definition": "born as",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were NE for word greatness!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That tray was NE for nasty."
+        }
+      ]
+    },
+    "NO": {
+      "definition": "a negative",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "NO doubt you tried!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "NO way thats your best."
+        }
+      ]
+    },
+    "NU": {
+      "definition": "a Greek letter",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "That was a NU high!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Did you know NU is a greek letter?"
+        }
+      ]
+    },
+    "OD": {
+      "definition": "a hypothetical force",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "OD was with you on that one!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That tray zapped your OD."
+        }
+      ]
+    },
+    "OE": {
+      "definition": "a whirlwind",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You swept through that a OE!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "That one spun you around like an OE."
+        }
+      ]
+    },
+    "OF": {
+      "definition": "belonging to",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "You found all OF them, every last word!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "A couple OF them got away."
+        }
+      ]
+    },
+    "OH": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "OH, what a perfect tray!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "OH NO!"
+        }
+      ]
+    },
+    "OI": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "OI, you made that look easy!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "OI, those tiles put up a fight."
+        }
+      ]
+    },
+    "OK": {
+      "definition": "all right",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Not just OK, you played brilliantly!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "It's OK, there's always next time."
+        }
+      ]
+    },
+    "OM": {
+      "definition": "a mantra",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "OM, your word game is in perfect harmony!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "OM, that tray broke your rhythm."
+        }
+      ]
+    },
+    "ON": {
+      "definition": "in contact with",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were ON fire from the first tile!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "You were ON the edge of a great haul."
+        }
+      ]
+    },
+    "OP": {
+      "definition": "an operation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "That word haul was a successful OP!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "The OP did not go to plan."
+        }
+      ]
+    },
+    "OR": {
+      "definition": "a conjunction",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "Are you the best OR what?"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Give up, OR maybe try again tomorrow."
+        }
+      ]
+    },
+    "OS": {
+      "definition": "a bone",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You worked that down to the OS!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "That tray got under my OS."
+        }
+      ]
+    },
+    "OW": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "OW, that was a sharp word haul!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "OW, that tray stung."
+        }
+      ]
+    },
+    "OX": {
+      "definition": "a bovine animal",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Strong as an OX!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "if you keep praticing you'll be strong like an OX."
+        }
+      ]
+    },
+    "OY": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "OY, good one!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "OY, tough luck."
+        }
+      ]
+    },
+    "PA": {
+      "definition": "father",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "PA would would be proud!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Don't tell PA."
+        }
+      ]
+    },
+    "PE": {
+      "definition": "a Hebrew letter",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "PE, a peppy letter in a fine haul!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "PE, that tray was a puzzler."
+        }
+      ]
+    },
+    "PI": {
+      "definition": "a mathematical constant",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "What a Q T PI!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "You cant turn around and try again without PI"
+        }
+      ]
+    },
+    "PO": {
+      "definition": "a chamber pot",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your word game is no chamber PO, it is first class!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That run went down the PO."
+        }
+      ]
+    },
+    "QI": {
+      "definition": "a life energy",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your QI was flowing!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That one drained your QI."
+        }
+      ]
+    },
+    "RE": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "No RE-try needed!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Give it a RE-try tomorrow."
+        }
+      ]
+    },
+    "SH": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "SH you killed it but dont go bragging."
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "SH I won't tell if you don't."
+        }
+      ]
+    },
+    "SI": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "SI, a sweet note in a perfect run!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Si is a note btw.."
+        }
+      ]
+    },
+    "SO": {
+      "definition": "thus",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "You were SO close!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "SO close, yet SO far."
+        }
+      ]
+    },
+    "TA": {
+      "definition": "thanks, in British English",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "TA TA a perfect run!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "TA TA, thanks for trying."
+        }
+      ]
+    },
+    "TE": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "TE, a high note for a perfect run!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "TE is a note btw..."
+        }
+      ]
+    },
+    "TI": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "TI, a sparkling note in a perfect run!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "TI is a note btw..."
+        }
+      ]
+    },
+    "TO": {
+      "definition": "toward",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "You wanted TO get them all, so you did!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "You got TO the tricky part and stalled."
+        }
+      ]
+    },
+    "UH": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "UH, you made that look easy!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "UH, that tray was a stumper."
+        }
+      ]
+    },
+    "UM": {
+      "definition": "an exclamation",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "UM, flawless, every word found!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "UM, that tray left us speechless."
+        }
+      ]
+    },
+    "UN": {
+      "definition": "one, in French",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "UN, Dos, Trios... you found em all!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "A few slipped by, UN par UN, as the french say."
+        }
+      ]
+    },
+    "UP": {
+      "definition": "a direction",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Your score went UP with every word!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Guess you weren't UP to the challenge."
+        }
+      ]
+    },
+    "US": {
+      "definition": "a pronoun",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "US word ninjas find every last word!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That one got the better of US."
+        }
+      ]
+    },
+    "UT": {
+      "definition": "a musical note",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "UT, a perfect note to complete the scale!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "That tray hit a flat UT."
+        }
+      ]
+    },
+    "WE": {
+      "definition": "a pronoun",
+      "phrases": [
+        {
+          "rating": 3,
+          "tone": "success",
+          "text": "WE did pretty well today!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "WE took a few lumps today."
+        }
+      ]
+    },
+    "WO": {
+      "definition": "woe",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "No WO here, only word wins!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "WO is me, WO is you too."
+        }
+      ]
+    },
+    "XI": {
+      "definition": "a Greek letter",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "You even found XI!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "XI is a greek letter btw..."
+        }
+      ]
+    },
+    "XU": {
+      "definition": "a Vietnamese monetary unit",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "Every word was worth its weight in XU!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "Those misses cost a few XU."
+        }
+      ]
+    },
+    "YA": {
+      "definition": "you",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "AWWW YAAA!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "YA, maybe this isn't for you."
+        }
+      ]
+    },
+    "YE": {
+      "definition": "you, archaic",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "YE of little faith, every word was found!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "YE olde loser over here."
+        }
+      ]
+    },
+    "YO": {
+      "definition": "a greeting",
+      "phrases": [
+        {
+          "rating": 4,
+          "tone": "success",
+          "text": "YO, what a word haul!"
+        },
+        {
+          "rating": 1,
+          "tone": "failure",
+          "text": "YO, that tray was a tough customer."
+        }
+      ]
+    },
+    "ZA": {
+      "definition": "pizza",
+      "phrases": [
+        {
+          "rating": 5,
+          "tone": "success",
+          "text": "Nice one, lets get some ZA!"
+        },
+        {
+          "rating": 2,
+          "tone": "failure",
+          "text": "Guess that was a tough slice of ZA."
+        }
+      ]
+    }
+  }
+}

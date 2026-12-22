@@ -1,52 +1,49 @@
-/* Scrabble Dojo — Game styles (dark, minimal, mobile-first) */
-
-/* ---------- Page layout: full-height game, board locked to bottom ----------
-   The game drops the blog's fixed header and footer, then turns the page
-   into a full-viewport flex column: header + progress stay at the top, the
-   word list scrolls in the middle, and the board is pinned to the bottom. */
 html {
-  /* Fill the OS safe-area strip (e.g. the iOS home-indicator bar) with the
-     page's dark background instead of the browser's default white. */
   background: #1c1c1c;
 }
 
 body.dojo-page {
-  padding-bottom: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: #1c1c1c; /* solid dark, matching the theme's bottom gradient */
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  color: #eee;
+  background: #1c1c1c;
 }
 
 body.dojo-page .wrapper {
-  height: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
 body.dojo-page section {
-  margin: 0;
-  padding: 12px 0 0;
-  height: 100%;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+  max-width: none;
+  margin: 0;
+  padding: 12px;
+}
+
+body.dojo-page [hidden] {
+  display: none !important;
 }
 
 .dojo-app {
-  margin-top: 8px;
-  flex: 1 1 auto;
-  min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
-/* ---------- Header ---------- */
 .dojo-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
-  flex: none;
 }
 
 .dojo-header-title {
@@ -59,120 +56,97 @@ body.dojo-page section {
   color: #ffcc00;
 }
 
-.dojo-subtitle {
-  color: #999;
-  font-size: 14px;
+.dojo-subtitle,
+.found-copy {
   margin: 0;
+  color: #999;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-variant-numeric: normal;
 }
 
-/* ---------- Menu ---------- */
-.dojo-menu-wrap {
-  position: relative;
+.dojo-home-link {
   flex: none;
-}
-
-.dojo-menu-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
+  padding: 8px 12px;
   border: 1px solid #33333f;
+  border-radius: 8px;
   background: #1a1a26;
   color: #ccc;
-  font-size: 16px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
   transition: color 0.12s ease, border-color 0.12s ease;
 }
 
-.dojo-menu-btn:hover {
+.dojo-home-link:hover {
   color: #ffcc00;
   border-color: #4a4a5a;
 }
 
-.dojo-menu {
-  display: none;
-  position: absolute;
-  top: 46px;
-  right: 0;
-  min-width: 176px;
-  padding: 6px;
-  border: 1px solid #33333f;
-  border-radius: 10px;
-  background: #23232f;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-  z-index: 50;
-}
-
-.dojo-menu.open {
-  display: block;
-}
-
-.dojo-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: #eee;
+.dojo-loading,
+.dojo-error {
+  padding: 24px 16px;
+  border: 1px solid #2b2b38;
+  border-radius: 12px;
+  background: #14141c;
+  color: #999;
   font-size: 14px;
-  font-weight: 600;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.dojo-menu-item:hover {
-  background: #2e2e3d;
-}
-
-.dojo-menu-item i {
-  width: 16px;
   text-align: center;
-  color: #ffcc00;
 }
 
-/* "Home" link shares the menu-item styling but is an anchor */
-.dojo-menu-item.dojo-menu-link {
-  text-decoration: none;
-  box-sizing: border-box;
+.dojo-error {
+  border-color: #6b2f2f;
+  background: #231618;
+  color: #ffb3b3;
 }
 
-.dojo-menu-item:disabled {
-  opacity: 0.4;
-  cursor: default;
+.dojo-stage-bar {
+  padding: 12px 14px;
+  border: 1px solid #2b2b38;
+  border-radius: 12px;
+  background: #14141c;
 }
 
-.dojo-menu-item:disabled:hover {
-  background: transparent;
-}
-
-/* ---------- Progress ---------- */
-.dojo-progress {
-  margin-bottom: 20px;
-  flex: none;
-}
-
-.dojo-progress-text {
+.stage-bar-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 14px;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.dojo-stage-progress {
   color: #ddd;
-  margin-bottom: 6px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
-.dojo-progress-text strong {
+.dojo-stage-progress strong {
   color: #ffcc00;
 }
 
-.dojo-progress-completed {
+.dojo-stage-label {
+  margin-left: 6px;
   color: #999;
+  font-size: 13px;
+}
+
+.dojo-scoreboard {
+  display: flex;
+  gap: 14px;
+  color: #999;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.dojo-scoreboard strong {
+  color: #ffcc00;
+  font-size: 15px;
 }
 
 .progress-bar {
@@ -185,294 +159,228 @@ body.dojo-page section {
 .progress-fill {
   height: 100%;
   width: 0;
-  background: #ffcc00;
   border-radius: 6px;
+  background: #ffcc00;
   transition: width 0.25s ease;
 }
 
-/* ---------- Completion check + star burst ---------- */
-.completed-check {
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stage-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.stage-heading h2 {
+  margin: 0 0 4px 0;
+  color: #ffcc00;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.stage-heading-row h2 {
+  margin: 0;
+}
+
+.stage-heading-row .stage1-breakdown {
+  flex: none;
+  white-space: nowrap;
+}
+
+.stage-instructions {
+  margin: 0;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stage-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: #bbb;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-meta-row strong {
+  color: #ffcc00;
+}
+
+.stage1-mistakes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mistake-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 6px;
+  border: 1px solid #c94a4a;
+  border-radius: 999px;
+  background: #35151a;
+  color: #ffb3b3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.mistake-pill .mistake-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c94a4a;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.mistake-shield {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-left: 6px;
-  color: #ffcc00;
+  width: 22px;
+  height: 22px;
+  color: #7bd88f;
+  font-size: 16px;
   line-height: 1;
+  transition: color 0.18s ease;
 }
 
-.completed-check[hidden] {
-  display: none;
+.mistake-shield::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(123, 216, 143, 0.16);
+  transition: background 0.18s ease;
 }
 
-.completed-check .fa-check {
+.mistake-shield i {
   position: relative;
   z-index: 1;
 }
 
-.check-burst {
+.mistake-shield.is-broken {
+  color: #7a7a87;
+}
+
+.mistake-shield.is-broken::before {
+  background: rgba(122, 122, 135, 0.16);
+}
+
+.mistake-shield.is-shattered {
+  color: #5f5f6b;
+}
+
+.mistake-shield.is-shattered::before {
+  background: rgba(95, 95, 107, 0.22);
+}
+
+.mistake-shield::after {
+  content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
+  inset: -2px;
+  border: 2px solid rgba(140, 140, 155, 0);
+  border-radius: 50%;
   pointer-events: none;
 }
 
-.burst-bar {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 12px;
-  height: 3px;
-  margin: -1.5px 0 0 -6px;
-  border-radius: 999px;
-  background: #ffcc00;
-  animation: dojo-bar-burst 0.5s ease-out forwards;
+.mistake-shield.shield-break {
+  animation: shield-hit 0.55s ease;
 }
 
-.burst-bar:nth-child(1) { --angle: 0deg; }
-.burst-bar:nth-child(2) { --angle: 45deg; }
-.burst-bar:nth-child(3) { --angle: 90deg; }
-.burst-bar:nth-child(4) { --angle: 135deg; }
-.burst-bar:nth-child(5) { --angle: 180deg; }
-.burst-bar:nth-child(6) { --angle: 225deg; }
-.burst-bar:nth-child(7) { --angle: 270deg; }
-.burst-bar:nth-child(8) { --angle: 315deg; }
-
-@keyframes dojo-bar-burst {
-  0%   { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
-  100% { transform: rotate(var(--angle)) translateX(15px); opacity: 0; }
+.mistake-shield.shield-break::after {
+  animation: shield-ring 0.55s ease-out;
 }
 
-/* ---------- Found words ---------- */
-.dojo-found {
-  flex: 1 1 auto;
-  min-height: 0;
+.found-panel {
   display: flex;
   flex-direction: column;
-  margin-bottom: 14px;
-}
-
-#found-list {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.dojo-found-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-  flex: none;
-}
-
-.dojo-found h2 {
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #999;
-  margin: 0;
-}
-
-.dojo-hint {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  flex: none;
 }
 
-.hint-count {
-  font-size: 12px;
+.stage1-breakdown {
   color: #999;
-  font-variant-numeric: tabular-nums;
-}
-
-.hint-btn {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  height: 33px;
-  padding: 0 12px;
-  border: 2px dashed #33333f;
-  border-radius: 999px;
-  background: #23232f;
-  color: #8a8a8a;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease;
-}
-
-.hint-btn:hover {
-  color: #b5b5b5;
-}
-
-.found-group {
-  margin-bottom: 12px;
-}
-
-.found-group-header {
   font-size: 12px;
-  color: #777;
-  margin: 0 0 6px 0;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.found-group-header:hover {
-  color: #aaa;
-}
-
-.found-group-header:focus {
-  outline: none;
-}
-
-.found-group-header:focus-visible {
-  outline: 2px solid #ffcc00;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.found-group-count {
-  color: #ffcc00;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
 }
 
-.found-group.collapsed .chips {
-  display: none;
+.stage1-breakdown strong {
+  color: #ffcc00;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.chips {
+.found-words {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  min-height: 33px; /* reserve one row so the page doesn't jump when the first pill appears */
+  min-height: 33px;
 }
 
-.chip {
+.word-chip {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   box-sizing: border-box;
-  height: 33px; /* fixed height so an empty row reserves exactly the same space */
+  height: 33px;
   padding: 0 12px;
   border: 2px solid #33333f;
   border-radius: 999px;
   background: #23232f;
   color: #eee;
   font-size: 14px;
-  font-weight: 600;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   -webkit-user-select: none;
   user-select: none;
 }
 
-.chip:focus {
-  outline: none;
-}
-
-.chip:focus-visible {
-  outline: 2px solid #ffcc00;
-  outline-offset: 2px;
-}
-
-.chip.chip-hint {
+.word-chip.is-halved {
+  border-color: #8a6d1f;
   border-style: dashed;
-  color: #9a9a9a;
-  letter-spacing: 2px; /* separate the underscore positions */
+  background: #221d10;
+  color: #d8b84a;
 }
 
-.chip.chip-word {
-  cursor: pointer;
-}
-
-.chip.chip-word:hover {
-  border-color: #ffcc00;
+.word-chip .half-mark {
   color: #ffcc00;
+  font-size: 11px;
+  letter-spacing: 0;
 }
 
-.chip.chip-best {
-  border-color: #8bc34a;
-}
-
-.chip.chip-best:hover {
-  border-color: #8bc34a;
-}
-
-.chip.chip-hint-live {
-  cursor: pointer;
-}
-
-.chip.chip-hint-live:hover {
-  border-color: #ffcc00;
-  color: #ffcc00;
-}
-
-.chip.chip-hint-done {
-  cursor: pointer;
-}
-
-.chip.chip-flash {
-  animation: dojo-chip-flash 0.4s ease;
-}
-
-@keyframes dojo-chip-flash {
-  0%   { transform: translateX(0); border-color: #ffcc00; }
-  20%  { transform: translateX(-5px); }
-  40%  { transform: translateX(5px); }
-  60%  { transform: translateX(-3px); }
-  80%  { transform: translateX(3px); }
-  100% { transform: translateX(0); border-color: #33333f; }
-}
-
-.chip.chip-shake-no {
-  animation: dojo-chip-shake-no 0.5s ease;
-}
-
-@keyframes dojo-chip-shake-no {
-  0%   { transform: translateX(0); border-color: #ff5c5c; }
-  10%  { transform: translateX(-8px); }
-  20%  { transform: translateX(8px); }
-  30%  { transform: translateX(-7px); }
-  40%  { transform: translateX(7px); }
-  50%  { transform: translateX(-5px); }
-  60%  { transform: translateX(5px); }
-  70%  { transform: translateX(-3px); }
-  80%  { transform: translateX(3px); }
-  90%  { transform: translateX(-1px); }
-  100% { transform: translateX(0); border-color: #33333f; }
-}
-
-.empty {
-  color: #666;
-  font-style: italic;
-  font-size: 14px;
+.empty-line {
   margin: 0;
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
 }
 
-/* ---------- Board: tray + hand ---------- */
-.dojo-board {
-  position: relative;
-  flex: none;
-  background: #1c1c1c; /* matches the theme's bottom gradient */
-  padding: 10px 0;
-  border-top: 1px solid #2a2a29;
+.board-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #2b2b38;
+  border-radius: 12px;
+  background: #14141c;
 }
 
 .tray {
   box-sizing: border-box;
-  min-height: 68px; /* one-row height, so it persists when empty; grows if tiles wrap */
+  min-height: 68px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -484,30 +392,32 @@ body.dojo-page section {
 }
 
 .tray:empty::before {
-  content: 'Drag letters here to build a word';
+  content: 'Tap or drag letters to build a word';
   color: #555;
   font-size: 14px;
   font-style: italic;
 }
 
-/* Score readout sits between the tray and the hand; fixed height so the
-   layout never shifts when the value appears or disappears. */
 .tray-score-row {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  height: 24px;
+  justify-content: flex-end;
+  height: 22px;
 }
 
 .tray-score {
-  font-size: 12px;
   color: #ffcc00;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  min-height: 1em;
 }
 
-.tray-score-played {
+.tray-score.played {
   color: #4ade80;
+}
+
+.tray-score.warn {
+  color: #f59e0b;
 }
 
 .hand {
@@ -515,29 +425,30 @@ body.dojo-page section {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+  min-height: 48px;
 }
 
-/* ---------- Tiles ---------- */
 .tile {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 48px;
   height: 48px;
+  padding: 0;
   border: none;
   border-radius: 6px;
-  box-sizing: border-box;
   background: #f4efe2;
   color: #262626;
   font-family: inherit;
-  cursor: grab;
+  cursor: pointer;
   box-shadow: 0 3px 0 #b9b0a0, 0 5px 10px rgba(0, 0, 0, 0.35);
-  user-select: none;
   -webkit-user-select: none;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
-  touch-action: none;
-  transition: box-shadow 0.08s ease;
+  touch-action: manipulation;
+  transition: box-shadow 0.08s ease, transform 0.08s ease;
 }
 
 .tile:hover {
@@ -545,7 +456,16 @@ body.dojo-page section {
 }
 
 .tile:active {
-  filter: brightness(0.96);
+  transform: translateY(1px);
+}
+
+.tile:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 2px;
+}
+
+.tile.is-selected {
+  transform: translateY(calc(-100% / 3));
 }
 
 .tile .letter {
@@ -558,77 +478,97 @@ body.dojo-page section {
   position: absolute;
   right: 3px;
   bottom: 2px;
+  color: #8a8577;
   font-size: 9px;
   font-weight: 600;
-  color: #8a8577;
 }
 
 .tile-tray {
   background: #fff8e7;
 }
 
-.tile.tile-blank {
-  background: #e7edf6;
+.tile-static {
+  cursor: default;
+  pointer-events: none;
 }
 
-.tile.tile-blank.tile-tray {
-  background: #edf2f9;
+.tile.tile-staged {
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 2px 0 #b9b0a0;
 }
 
-/* Drop placeholder ("preview") — thick white dashed border, lighter fill */
-.tile.tile-ghost {
-  background: rgba(244, 239, 226, 0.16);
-  border: 2px dashed #ffffff;
-  box-shadow: none !important;
-  cursor: grabbing;
+.tile.tile-staged .letter {
+  font-size: 18px;
 }
 
-.tile.tile-ghost .letter,
-.tile.tile-ghost .value {
-  color: rgba(255, 255, 255, 0.5);
+.tile.tile-staged .value {
+  font-size: 8px;
 }
 
-/* Floating tile that follows the pointer — solid, lifted */
-.tile.tile-drag {
-  background: #fff8e7 !important;
-  border: 2px solid #ffcc00 !important;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55) !important;
-  opacity: 1 !important;
-  cursor: grabbing;
+.staged-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 2px dashed #33333f;
+  border-radius: 10px;
+  background: #0c0c14;
 }
 
-.tile.tile-drag .letter,
-.tile.tile-drag .value {
-  color: #262626 !important;
+.staged-slot.has-word {
+  border-color: #4a4a5a;
+  border-style: solid;
+  background: #161622;
 }
 
-/* Original tile while lifted (hidden by SortableJS by default) */
-.tile.tile-chosen {
-  opacity: 0;
+.staged-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
-/* ---------- Controls ---------- */
+.staged-score {
+  margin-left: auto;
+  color: #ffcc00;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.staged-empty {
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}
+
 .dojo-controls {
-  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .controls-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 8px;
 }
 
 .controls-row button {
   flex: 1;
   min-height: 44px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
+  padding: 0 14px;
   border: 1px solid #33333f;
+  border-radius: 8px;
   background: #1a1a26;
   color: #eee;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background 0.12s ease, border-color 0.12s ease;
@@ -639,6 +579,12 @@ body.dojo-page section {
   border-color: #4a4a5a;
 }
 
+.controls-row button:focus-visible,
+.modal-actions button:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 2px;
+}
+
 .controls-row button .fas {
   font-size: 17px;
   line-height: 1;
@@ -646,15 +592,26 @@ body.dojo-page section {
 }
 
 .controls-row button.primary {
-  background: #ffcc00;
   border-color: #ffcc00;
+  background: #ffcc00;
   color: #111;
   font-weight: 700;
 }
 
 .controls-row button.primary:hover {
-  background: #ffeb9b;
   border-color: #ffeb9b;
+  background: #ffeb9b;
+}
+
+.controls-row button.danger {
+  border-color: #6b2f2f;
+  background: #2a1616;
+  color: #ffb3b3;
+}
+
+.controls-row button.danger:hover {
+  border-color: #a33b3b;
+  background: #351a1a;
 }
 
 .controls-row button:disabled {
@@ -662,17 +619,12 @@ body.dojo-page section {
   cursor: default;
 }
 
-.controls-row button.primary:disabled {
-  opacity: 0.4;
-}
-
 .controls-row.secondary button {
-  flex: 1;
   min-height: 40px;
-  font-size: 13px;
+  border-color: #2a2a38;
   background: transparent;
   color: #ccc;
-  border-color: #2a2a38;
+  font-size: 13px;
 }
 
 .controls-row.secondary button:hover {
@@ -680,56 +632,543 @@ body.dojo-page section {
   border-color: #4a4a5a;
 }
 
-/* ---------- Success ---------- */
-/* When the hand is complete this replaces the whole play area: it overlays
-   the board at exactly the board's own size, so the layout never jumps. */
-.success {
-  position: absolute;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
+.stage-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   padding: 16px;
   border: 1px solid #ffcc00;
-  border-radius: 10px;
-  background: #1c1c1c;
-  color: #eee;
-  font-size: 15px;
-  text-align: center;
-  z-index: 5;
+  border-radius: 12px;
+  background: #17140a;
 }
 
-.success.show {
-  display: flex;
-}
-
-.success-text {
+.stage-result h3 {
   margin: 0;
+  color: #ffcc00;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.success strong {
+.result-sub {
+  margin: 0;
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.result-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.result-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #ddd;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2a2a38;
+}
+
+.result-breakdown li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.result-breakdown li.total {
+  color: #ffcc00;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.result-word-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-word {
+  color: #eee;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.result-halved-shield {
+  display: inline-flex;
+  align-items: center;
+  color: #9a9aa8;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.result-word-row.is-halved .result-word-points {
+  color: #999;
+}
+
+.missed-words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.missed-words-title {
+  margin: 0;
+  color: #999;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.missed-word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.missed-word-pill {
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.missed-word-pill:hover,
+.missed-word-pill:focus-visible {
+  border-color: #ffcc00;
+  background: #2a2616;
+  color: #ffcc00;
+  outline: none;
+}
+
+.stage3-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid #2b2b38;
+  border-radius: 10px;
+  background: #14141c;
+  color: #bbb;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage3-round strong {
   color: #ffcc00;
 }
 
-/* ---------- Toast ---------- */
-/* Anchored to the board so every toast rises from the tile area and
-   hovers over the words briefly before sinking back down. */
-.toast {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 12px);
-  transform: translate(-50%, 16px);
-  max-width: 90%;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #23232f;
+.stage3-target {
+  margin-left: auto;
+  color: #999;
+}
+
+.stage3-target strong {
+  color: #ffcc00;
+}
+
+.board-wrap {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #2b2b38;
+  border-radius: 8px;
+  background: #101018;
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.board-wrap:active {
+  cursor: grabbing;
+}
+
+.scrabble-board {
+  --cell: 28px;
+  display: grid;
+  grid-template-columns: repeat(15, var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: 2px;
+  box-sizing: border-box;
+  width: max-content;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.board-zoom-controls {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.board-zoom-controls button {
+  min-height: 34px;
+  padding: 0 12px;
   border: 1px solid #33333f;
+  border-radius: 8px;
+  background: #1a1a26;
   color: #eee;
-  font-size: 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.board-zoom-controls button:hover {
+  background: #23232f;
+  border-color: #4a4a5a;
+}
+
+.board-zoom-controls button:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 2px;
+}
+
+.board-zoom-controls button .fas {
+  font-size: 13px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.board-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 1px solid #2f2f3e;
+  border-radius: 2px;
+  background: #20202c;
+  color: rgba(255, 255, 255, 0.28);
+  font-family: inherit;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board-cell:not(:disabled) {
+  cursor: pointer;
+  transition: border-color 0.1s ease, background 0.1s ease;
+}
+
+.board-cell:not(:disabled):hover {
+  border-color: #ffcc00;
+}
+
+.board-cell:focus-visible {
+  z-index: 1;
+  outline: 2px solid #ffcc00;
+  outline-offset: 1px;
+}
+
+.board-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.board-cell.cell-dl {
+  background: #4f8579;
+  color: #d6f2ea;
+}
+
+.board-cell.cell-tl {
+  background: #1f4f80;
+  color: #cbe8ff;
+}
+
+.board-cell.cell-dw {
+  background: #8a4b6f;
+  color: #ffd7e8;
+}
+
+.board-cell.cell-tw,
+.board-cell.cell-center {
+  background: #a33b3b;
+  color: #ffdada;
+}
+
+.board-tile,
+.board-ghost {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: calc(var(--cell) * 0.5);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.board-tile {
+  background: #f4efe2;
+  color: #262626;
+  box-shadow: 0 1px 0 #b9b0a0;
+}
+
+.board-tile .value {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  color: #8a8577;
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.board-tile.is-seed {
+  background: #e7dfcb;
+}
+
+.board-tile.is-placed {
+  background: #fff8e7;
+}
+
+.board-ghost {
+  border: 2px dashed #ffcc00;
+  background: rgba(255, 204, 0, 0.12);
+  color: #ffcc00;
+  opacity: 0.8;
+}
+.board-cell.is-drop-target {
+  border-color: #4ade80;
+  box-shadow: inset 0 0 0 2px rgba(74, 222, 128, 0.45);
+}
+
+.board-cell.is-drop-invalid {
+  border-color: #ef4444;
+  box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.45);
+}
+
+.board-cell.is-drag-source .board-tile {
+  opacity: 0.15;
+}
+
+.tile-draggable,
+.board-cell.tile-draggable {
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.tile.is-drag-source {
+  position: absolute;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
+}
+
+.tile-placeholder {
+  flex: none;
+  box-sizing: border-box;
+  border: 2px dashed #ffcc00;
+  border-radius: 6px;
+  background: rgba(255, 204, 0, 0.08);
+  pointer-events: none;
+}
+
+.tray.is-drop-target {
+  border-color: #ffcc00;
+  background: #14120a;
+}
+
+.hand.is-drop-target {
+  border-radius: 10px;
+  background: rgba(255, 204, 0, 0.05);
+}
+
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  margin: 0;
+  pointer-events: none;
+  cursor: grabbing;
+  opacity: 0.96;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: none;
+  will-change: transform;
+}
+
+body.is-tile-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.daily-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid #2b2b38;
+  border-radius: 14px;
+  background: #14141c;
+}
+
+.daily-summary h2 {
+  margin: 0;
+  color: #ffcc00;
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.summary-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #2a2a38;
+  border-radius: 8px;
+  background: #1a1a26;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.summary-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.summary-label {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.summary-detail {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.summary-word-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.summary-word-label {
+  color: #777;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.summary-word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.summary-word-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-width: 1px;
+  font-size: 12px;
+}
+
+.summary-row strong {
+  flex: none;
+  color: #ffcc00;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.summary-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #33333f;
+  color: #eee;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.summary-total strong {
+  color: #ffcc00;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-locked {
+  margin: 0;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 400;
+  box-sizing: border-box;
+  max-width: min(90vw, 380px);
+  padding: 10px 18px;
+  border: 1px solid #33333f;
+  border-radius: 999px;
+  background: #23232f;
+  color: #eee;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
   transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 100;
 }
 
 .toast.show {
@@ -738,29 +1177,22 @@ body.dojo-page section {
 }
 
 .toast.error {
-  background: #3a1d1d;
   border-color: #6b2f2f;
+  background: #3a1d1d;
   color: #ffb3b3;
 }
 
-/* ---------- Word modal ---------- */
-/* Anchored to the top so the on-screen keyboard (opened by the custom
-   hand input) never covers the card; it drops down from above when shown. */
-.word-modal {
+.modal {
   position: fixed;
   inset: 0;
+  z-index: 500;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 20px;
-  z-index: 200;
+  padding-top: 20vh;
 }
 
-.word-modal[hidden] {
-  display: none;
-}
-
-.word-modal-backdrop {
+.modal-backdrop {
   position: absolute;
   inset: 0;
   border: none;
@@ -769,8 +1201,9 @@ body.dojo-page section {
   animation: dojo-backdrop-in 0.2s ease;
 }
 
-.word-modal-card {
+.modal-card {
   position: relative;
+  box-sizing: border-box;
   width: min(92%, 360px);
   padding: 22px 20px 20px;
   border: 1px solid #33333f;
@@ -779,6 +1212,74 @@ body.dojo-page section {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
   text-align: center;
   animation: dojo-modal-in 0.22s ease;
+}
+
+.modal-title {
+  margin: 0 0 10px 0;
+  color: #ffcc00;
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.modal-sub {
+  margin: 0 0 16px 0;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.modal-cancel {
+  border: 1px solid #33333f;
+  background: #23232f;
+  color: #eee;
+}
+
+.modal-cancel:hover {
+  border-color: #4a4a5a;
+  background: #2a2a38;
+}
+
+.modal-ok {
+  border: 1px solid #ffcc00;
+  background: #ffcc00;
+  color: #111;
+  font-weight: 700;
+}
+
+.modal-ok:hover {
+  border-color: #ffeb9b;
+  background: #ffeb9b;
+}
+
+.modal-ok.is-danger {
+  border-color: #a33b3b;
+  background: #a33b3b;
+  color: #fff;
+}
+
+.modal-ok.is-danger:hover {
+  border-color: #c24a4a;
+  background: #c24a4a;
 }
 
 @keyframes dojo-modal-in {
@@ -801,299 +1302,75 @@ body.dojo-page section {
   }
 }
 
-.word-modal-close {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: #999;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.word-modal-close:hover {
-  color: #fff;
-}
-
-.word-modal-word {
-  margin: 0 0 14px 0;
-  font-size: 1.7em;
-  font-weight: 700;
-  color: #ffcc00;
-  letter-spacing: 0.08em;
-}
-
-.word-modal-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.word-modal-tiles .tile {
-  width: 40px;
-  height: 40px;
-  cursor: default;
-  pointer-events: none;
-}
-
-.word-modal-tiles .tile .letter {
-  font-size: 19px;
-}
-
-.word-modal-tiles .tile .value {
-  font-size: 8px;
-}
-
-.word-modal-score {
-  margin: 0 0 16px 0;
-  color: #ccc;
-  font-size: 14px;
-}
-
-.word-modal-best {
-  margin: 0 0 12px 0;
-  color: #8bc34a;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.word-modal-best[hidden] {
-  display: none;
-}
-
-.word-modal-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid #33333f;
-  border-radius: 8px;
-  background: #23232f;
-  color: #ffcc00;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.word-modal-link:hover {
-  border-color: #ffcc00;
-  background: #2a2a38;
-}
-
-/* ---------- Hint modal ---------- */
-.hint-modal-title {
-  font-size: 1.25em;
-}
-
-.hint-modal-sub {
-  margin: 0 0 16px 0;
-  color: #999;
-  font-size: 14px;
-}
-
-.hint-options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.hint-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #33333f;
-  border-radius: 8px;
-  background: #23232f;
-  color: #eee;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.12s ease, background 0.12s ease;
-}
-
-.hint-option:hover {
-  border-color: #ffcc00;
-  background: #2a2a38;
-}
-
-.hint-option-count {
-  font-size: 13px;
-  color: #ffcc00;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-
-.hint-modal-empty {
-  margin: 0;
-  color: #777;
-  font-size: 14px;
-}
-
-/* ---------- Custom hand modal ---------- */
-.custom-modal-title {
-  font-size: 1.25em;
-}
-
-.custom-modal-sub {
-  margin: 0 0 16px 0;
-  color: #999;
-  font-size: 14px;
-}
-
-.custom-input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #33333f;
-  border-radius: 8px;
-  background: #0c0c14;
-  color: #eee;
-  font-family: inherit;
-  font-size: 16px;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.12s ease;
-}
-
-.custom-input:focus {
-  border-color: #ffcc00;
-}
-
-.custom-input::placeholder {
-  color: #555;
-  text-transform: none;
-  letter-spacing: 0.08em;
-}
-
-.custom-error {
-  margin: 10px 0 14px 0;
-  min-height: 18px;
-  color: #ffb3b3;
-  font-size: 13px;
-}
-
-.custom-submit {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 8px;
-  background: #ffcc00;
-  color: #111;
-  font-size: 15px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition: background 0.12s ease;
-}
-
-.custom-submit:hover {
-  background: #ffeb9b;
-}
-
-.custom-submit:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-/* ---------- Confirm modal ---------- */
-.confirm-modal-title {
-  font-size: 1.25em;
-}
-
-.confirm-modal-sub {
-  margin: 0 0 16px 0;
-  color: #999;
-  font-size: 14px;
-}
-
-.confirm-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.confirm-actions button {
-  flex: 1;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition: background 0.12s ease, border-color 0.12s ease;
-}
-
-.confirm-cancel {
-  border: 1px solid #33333f;
-  background: #23232f;
-  color: #eee;
-}
-
-.confirm-cancel:hover {
-  background: #2a2a38;
-  border-color: #4a4a5a;
-}
-
-.confirm-ok {
-  border: 1px solid #ffcc00;
-  background: #ffcc00;
-  color: #111;
-  font-weight: 700;
-}
-
-.confirm-ok:hover {
-  background: #ffeb9b;
-  border-color: #ffeb9b;
-}
-
-/* ---------- Shake ---------- */
-@keyframes dojo-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
-
-.tray.shake {
-  animation: dojo-shake 0.35s ease;
-}
-
-/* ---------- Mobile: full-bleed board, tighter padding ---------- */
-@media (max-width: 480px) {
-  .dojo-board {
-    margin-left: -20px; /* counteracts .wrapper's side padding */
-    margin-right: -20px;
-    padding-left: 16px;
-    padding-right: 16px;
+@keyframes shield-hit {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  18% {
+    transform: scale(1.35) rotate(-14deg);
+  }
+  36% {
+    transform: scale(1.1) rotate(12deg);
+  }
+  54% {
+    transform: scale(1.15) rotate(-8deg);
+  }
+  72% {
+    transform: scale(0.95) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
   }
 }
 
-/* ---------- Larger screens ---------- */
+@keyframes shield-ring {
+  0% {
+    opacity: 1;
+    transform: scale(0.55);
+    border-color: rgba(140, 140, 155, 0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+    border-color: rgba(140, 140, 155, 0);
+  }
+}
+
+@keyframes dojo-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.tray.shake,
+.hand.shake,
+.scrabble-board.shake {
+  animation: dojo-shake 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mistake-shield.shield-break,
+  .mistake-shield.shield-break::after,
+  .tray.shake,
+  .hand.shake,
+  .scrabble-board.shake {
+    animation: none;
+  }
+}
+
 @media (min-width: 480px) {
   .tile {
     width: 56px;
@@ -1106,15 +1383,16 @@ body.dojo-page section {
     font-size: 10px;
   }
   .tray {
-    min-height: 76px; /* 56px tile + 16px padding + 4px border */
+    min-height: 76px;
+  }
+  .hand {
+    min-height: 56px;
+  }
+  .scrabble-board {
+    --cell: 32px;
   }
 }
 
-/* ---------- Narrow phones (e.g. Pixel 9 @ 412px) ----------
-   A full rack of 7 tiles must fit on one row. At 48px tiles with
-   8px gaps the rack needs 384px, but the full-bleed board only has
-   ~380px (and the tray, with its padding/border, even less). Shrink
-   the tiles and tighten the gaps so 7 tiles fit comfortably. */
 @media (max-width: 440px) {
   .tile {
     width: 44px;
@@ -1132,12 +1410,13 @@ body.dojo-page section {
   .tray {
     gap: 6px;
     padding: 6px;
-    min-height: 60px; /* 44px tile + 12px padding + 4px border */
+    min-height: 60px;
+  }
+  .scrabble-board {
+    --cell: 24px;
   }
 }
 
-/* iPhone 12/13 mini + iPhone SE (2nd/3rd gen) @ 375px — shrink a bit
-   more so the full 7-tile rack still stays on a single row. */
 @media (max-width: 380px) {
   .tile {
     width: 42px;
@@ -1146,49 +1425,21 @@ body.dojo-page section {
   .tile .letter {
     font-size: 19px;
   }
-  .tile .value {
-    font-size: 8px;
-  }
-  .hand {
-    gap: 6px;
-  }
   .tray {
-    gap: 6px;
-    padding: 6px;
-    min-height: 58px; /* 42px tile + 12px padding + 4px border */
+    min-height: 58px;
   }
 }
 
-/* Android / older small phones @ 360px */
-@media (max-width: 360px) {
-  .tile {
-    width: 40px;
-    height: 40px;
-  }
-  .tile .letter {
-    font-size: 18px;
-  }
-  .tile .value {
-    font-size: 7px;
-  }
-  .hand {
-    gap: 5px;
-  }
-  .tray {
-    gap: 5px;
-    padding: 5px;
-    min-height: 54px; /* 40px tile + 10px padding + 4px border */
-  }
-}
-
-/* iPhone SE (1st gen) / iPhone 5 @ 320px */
 @media (max-width: 340px) {
+  body.dojo-page .wrapper {
+    padding: 0 10px;
+  }
   .tile {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
   .tile .letter {
-    font-size: 16px;
+    font-size: 17px;
   }
   .tile .value {
     font-size: 7px;
@@ -1199,10 +1450,6 @@ body.dojo-page section {
   .tray {
     gap: 5px;
     padding: 5px;
-    min-height: 50px; /* 36px tile + 10px padding + 4px border */
-  }
-  .dojo-board {
-    padding-left: 10px;
-    padding-right: 10px;
+    min-height: 52px;
   }
 }

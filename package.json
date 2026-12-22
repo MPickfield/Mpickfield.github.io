@@ -1,0 +1,11 @@
+{
+  "name": "mpickfield-github-io",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node scripts/test-all.js"
+  },
+  "devDependencies": {
+    "jsdom": "22.1.0"
+  }
+}
