@@ -207,6 +207,7 @@
           rack: tray.slice(),
           placements: [],
           rounds: [],
+          hintsShown: 0,
           targetRevealed: false,
           endedBy: null
         }
@@ -379,6 +380,7 @@
         ) {
           return;
         }
+        var forfeited = !!item.forfeited;
         var baseScore = Number(item.baseScore);
         if (!isFinite(baseScore) || baseScore < 0) baseScore = 0;
         baseScore = Math.floor(baseScore);
@@ -391,6 +393,12 @@
         }
         var mainWord = String(item.word || '').toUpperCase();
         if (!mainWord && words.length) mainWord = words[0];
+        if (forfeited) {
+          baseScore = 0;
+          bingo = false;
+          words = [];
+          mainWord = '';
+        }
         rounds.push({
           round: rnum,
           word: mainWord,
@@ -399,7 +407,10 @@
           bingo: bingo,
           multiplier: 1,
           score: rules.roundScore(baseScore, bingo),
-          placements: normalizeStage3Placements(item.placements, derived, rules)
+          placements: forfeited
+            ? []
+            : normalizeStage3Placements(item.placements, derived, rules),
+          forfeited: forfeited
         });
       });
     }
@@ -414,12 +425,17 @@
     if (rounds.length && round < rounds[rounds.length - 1].round) {
       round = rounds[rounds.length - 1].round;
     }
+    var hintsShown = Number(raw.hintsShown);
+    if (!isFinite(hintsShown) || hintsShown < 0) hintsShown = 0;
+    hintsShown = Math.min(2, Math.floor(hintsShown));
+    if (raw.hintsShown === undefined && round >= 3) hintsShown = 2;
 
     return {
       round: round,
       rack: rack,
       placements: placements,
       rounds: rounds,
+      hintsShown: hintsShown,
       targetRevealed: !!raw.targetRevealed || rounds.length > 0,
       endedBy: endedBy
     };
@@ -477,6 +493,7 @@
     if (!s3 || !Array.isArray(s3.rounds) || !s3.rounds.length) return null;
     var best = null;
     s3.rounds.forEach(function (round) {
+      if (!round || round.forfeited) return;
       var score = round && typeof round.score === 'number' && isFinite(round.score)
         ? round.score
         : 0;
@@ -570,14 +587,14 @@
     var detail3;
     if (best) {
       var words = best.words && best.words.length ? best.words.join(', ') : best.word;
-      detail3 = ['Round ' + best.round + ': ' + words + ' for ' + best.score + ' pts'];
+      detail3 = [words + ' for ' + best.score + ' pts'];
       var target = Number(puzzle.stage3.target) || 0;
       var bestWords = puzzle.stage3.bestWords || [];
       if (best.score < target && bestWords.length) {
         detail3.push('Best was ' + bestWords.join(', ') + ' (' + target + ' pts)');
       }
     } else {
-      detail3 = s3.endedBy === 'gaveUp' ? 'Gave up before locking a round' : 'No round locked';
+      detail3 = '';
     }
     return { '1': detail1, '2': detail2, '3': detail3 };
   }

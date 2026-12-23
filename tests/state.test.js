@@ -49,6 +49,7 @@ test('createNewGame creates independent Stage state', () => {
   assert.deepStrictEqual(game.stages['1'].hand, ['E', 'W', 'E', 'R', 'H', 'E', 'L']);
   assert.deepStrictEqual(game.stages['2'].hand, game.stages['1'].hand);
   assert.deepStrictEqual(game.stages['3'].rack, game.stages['1'].hand);
+  assert.equal(game.stages['3'].hintsShown, 0);
   assert.notStrictEqual(game.stages['1'].hand, game.stages['2'].hand);
 });
 
@@ -73,6 +74,10 @@ test('Stage 3 best round picks highest score and later round on ties', () => {
   assert.equal(best.round, 3);
   assert.equal(state.stage3CurrentScore({ rounds: [{ round: 1, score: 8 }] }), 8);
   assert.equal(state.stage3CurrentScore({ rounds: [] }), 0);
+  assert.equal(
+    state.stage3BestRound({ rounds: [{ round: 1, score: 0, forfeited: true }] }),
+    null
+  );
 });
 
 test('bestPossibleScore combines Stage 1, Stage 2 bonus, and Stage 3 target', () => {
@@ -103,7 +108,7 @@ test('summaryDetails reports best words only when the player missed them', () =>
   const details = state.summaryDetails(game, puzzle, rules);
   assert.equal(details['2'], 'Best was WHEELER (38 pts)');
   assert.deepStrictEqual(details['3'], [
-    'Round 1: HI for 4 pts',
+    'HI for 4 pts',
     'Best was HEWER (27 pts)'
   ]);
 
@@ -111,7 +116,7 @@ test('summaryDetails reports best words only when the player missed them', () =>
   game.stages['3'].rounds[0].score = 27;
   const bestDetails = state.summaryDetails(game, puzzle, rules);
   assert.equal(bestDetails['2'], '');
-  assert.deepStrictEqual(bestDetails['3'], ['Round 1: HI for 27 pts']);
+  assert.deepStrictEqual(bestDetails['3'], ['HI for 27 pts']);
 });
 
 test('normalizeSavedGame repairs Stage 3 rack and rounds', () => {

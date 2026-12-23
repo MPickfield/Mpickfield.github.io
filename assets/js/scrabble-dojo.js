@@ -132,6 +132,7 @@
   function shuffleStage3Rack() { Stage3.shuffleRack(ctx); }
   function lockStage3() { Stage3.lock(ctx); }
   function continueStage3Round() { Stage3.continueRound(ctx); }
+  function useHintStage3() { Stage3.useHint(ctx); }
   function askGiveUpStage3() { Stage3.askGiveUp(ctx); }
 
   function renderSummary() { Summary.render(ctx); }
@@ -538,15 +539,12 @@
     els.btnContinue2 = byId('btn-continue-2');
 
     els.stage3 = byId('stage-3');
-    els.stage3Round = byId('stage3-round');
     els.stage3Tries = byId('stage3-tries');
-    els.stage3Status = byId('stage3-status');
-    els.stage3Target = byId('stage3-target');
-    els.stage3TargetValue = byId('stage3-target-value');
     els.boardWrap = byId('scrabble-board-wrap');
     els.board = byId('scrabble-board');
     els.btnBoardZoomReset = byId('btn-board-zoom-reset');
     els.stage3Input = byId('stage3-input');
+    els.stage3HintText = byId('stage3-hint-text');
     els.rack3 = byId('rack-3');
     els.btnBackspace3 = byId('btn-backspace-3');
     els.btnClear3 = byId('btn-clear-3');
@@ -556,12 +554,11 @@
     els.stage3ResultTiles = byId('stage3-result-tiles');
     els.stage3ResultBreakdown = byId('stage3-result-breakdown');
     els.stage3ResultTarget = byId('stage3-result-target');
-    els.stage3ResultHint = byId('stage3-result-hint');
     els.stage3ResultSecondary = byId('stage3-result-secondary');
     els.btnNextRound3 = byId('btn-next-round-3');
     els.btnBank3 = byId('btn-bank-3');
-    els.stage3GiveUpRow = byId('stage3-giveup-row');
-    els.btnGiveUp3 = byId('btn-give-up-3');
+    els.stage3HintRow = byId('stage3-hint-row');
+    els.btnHint3 = byId('btn-hint-3');
 
     els.dailySummary = byId('daily-summary');
     els.summaryTitle = byId('daily-summary-title');
@@ -597,7 +594,7 @@
     app.els.btnLock3.addEventListener('click', lockStage3);
     app.els.btnNextRound3.addEventListener('click', continueStage3Round);
     app.els.btnBank3.addEventListener('click', askGiveUpStage3);
-    app.els.btnGiveUp3.addEventListener('click', askGiveUpStage3);
+    app.els.btnHint3.addEventListener('click', useHintStage3);
 
     app.els.btnBoardZoomReset.addEventListener('click', function () {
       layoutBoardView(true);

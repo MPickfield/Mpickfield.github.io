@@ -98,10 +98,8 @@ test('Stage 2 stages and locks the best word, then enters Stage 3', async () => 
     click(app, 'btn-continue-2');
     assert.ok(visible(app, 'stage-3'));
     assert.equal(el(app, 'scrabble-board').children.length, 225);
-    assert.equal(el(app, 'stage3-round').textContent, '1');
     assert.equal(el(app, 'stage3-tries').querySelectorAll('.stage3-try.is-filled').length, 0);
     assert.equal(el(app, 'stage3-tries').getAttribute('aria-label'), '0 of 3 tries used');
-    assert.equal(el(app, 'stage3-target').hidden, true);
   } finally {
     await closeApp(app);
   }
@@ -112,20 +110,34 @@ test('Stage 3 rounds, hints, summary, and completed-day reload', async () => {
   try {
     await waitReady(app);
     await startStage3(app);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.play-value-orb').length, 0);
+    assert.equal(el(app, 'stage3-hint-text').hidden, true);
 
     placeStage3(app, [[9, 2, 'H']]);
+    let orb = el(app, 'scrabble-board').querySelector('.play-value-orb');
+    assert.ok(orb);
+    assert.equal(orb.textContent, '4');
+    assert.equal(orb.parentElement, cellAt(app, 9, 3));
     click(app, 'btn-lock-3');
     let state = saved(app);
     assert.equal(state.stages['3'].rounds[0].score, 4);
     assert.equal(state.stages['3'].rounds[0].word, 'HI');
-    assert.equal(el(app, 'stage3-target-value').textContent, '27');
     assert.equal(el(app, 'stage3-tries').querySelectorAll('.stage3-try.is-filled').length, 1);
-    assert.match(el(app, 'stage3-result-target').textContent, /best word has a base score of 27/);
+    assert.equal(el(app, 'stage3-result-target').textContent, "There's a better play.");
+    assert.equal(el(app, 'btn-next-round-3').textContent, 'Try again with hint');
 
     click(app, 'btn-next-round-3');
+    assert.equal(saved(app).stages['3'].round, 2);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.board-ghost').length, 0);
+    assert.equal(el(app, 'stage3-hint-text').hidden, false);
+    assert.equal(
+      el(app, 'stage3-hint-text').textContent,
+      'Hint: A score of 27 pts is possible'
+    );
     placeStage3(app, [[9, 2, 'H']]);
     click(app, 'btn-lock-3');
     assert.equal(saved(app).stages['3'].round, 2);
+    assert.equal(el(app, 'btn-next-round-3').textContent, 'Try again with hint');
     click(app, 'btn-next-round-3');
     assert.equal(saved(app).stages['3'].round, 3);
     assert.equal(el(app, 'scrabble-board').querySelectorAll('.board-ghost').length, 2);
@@ -162,6 +174,62 @@ test('Stage 3 rounds, hints, summary, and completed-day reload', async () => {
   } catch (err) {
     await closeApp(app);
     throw err;
+  }
+});
+
+test('Stage 3 hint button uses a round and reveals the next hint', async () => {
+  const app = makeApp();
+  try {
+    await waitReady(app);
+    await startStage3(app);
+    assert.equal(app.document.getElementById('btn-give-up-3'), null);
+    assert.equal(el(app, 'btn-hint-3').textContent, 'Hint');
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.board-ghost').length, 0);
+
+    click(app, 'btn-hint-3');
+    let state = saved(app);
+    assert.equal(state.stages['3'].round, 2);
+    assert.equal(state.stages['3'].rounds.length, 1);
+    assert.equal(state.stages['3'].rounds[0].forfeited, true);
+    assert.equal(state.stages['3'].rounds[0].score, 0);
+    assert.equal(state.stages['3'].hintsShown, 1);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.board-ghost').length, 0);
+    assert.equal(el(app, 'stage3-tries').querySelectorAll('.stage3-try.is-filled').length, 1);
+    assert.equal(el(app, 'stage3-hint-text').hidden, false);
+    assert.equal(
+      el(app, 'stage3-hint-text').textContent,
+      'Hint: A score of 27 pts is possible'
+    );
+
+    click(app, 'btn-hint-3');
+    state = saved(app);
+    assert.equal(state.stages['3'].round, 3);
+    assert.equal(state.stages['3'].rounds.length, 2);
+    assert.equal(state.stages['3'].hintsShown, 2);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.board-ghost').length, 2);
+    assert.equal(el(app, 'btn-hint-3').disabled, true);
+    assert.equal(state.scores['3'], 0);
+  } finally {
+    await closeApp(app);
+  }
+});
+
+test('Stage 3 rejects disjoint words and does not highlight them', async () => {
+  const app = makeApp();
+  try {
+    await waitReady(app);
+    await startStage3(app);
+
+    placeStage3(app, [[8, 2, 'H']]);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.play-value-orb').length, 1);
+    placeStage3(app, [[10, 2, 'E']]);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.is-valid-word').length, 0);
+    assert.equal(el(app, 'scrabble-board').querySelectorAll('.play-value-orb').length, 0);
+    click(app, 'btn-lock-3');
+    assert.equal(el(app, 'toast').textContent, 'Place all tiles in one continuous line.');
+    assert.equal(saved(app).stages['3'].rounds.length, 0);
+  } finally {
+    await closeApp(app);
   }
 });
 

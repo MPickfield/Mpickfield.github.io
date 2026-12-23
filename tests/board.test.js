@@ -113,10 +113,65 @@ test('applyDragDrop reorders rack and moves tiles between rack and board', () =>
 
   assert.equal(board.applyDragDrop({
     meta: { zone: 'board', row: 9, col: 2 },
+    target: { kind: 'board', row: 8, col: 2, valid: true }
+  }), true);
+  assert.deepStrictEqual(app.game.stages['3'].placements, [{ row: 8, col: 2, letter: 'H' }]);
+
+  assert.equal(board.applyDragDrop({
+    meta: { zone: 'board', row: 8, col: 2 },
     target: { kind: 'list', zone: 'rack', index: 1 }
   }), true);
   assert.deepStrictEqual(app.game.stages['3'].placements, []);
   assert.deepStrictEqual(app.game.stages['3'].rack, ['W', 'H', 'E', 'E', 'R', 'E', 'L']);
+});
+
+test('touch drag moves a placed board tile to another square', () => {
+  const dom = new JSDOM(
+    '<!doctype html><div id="wrap"><button class="board-cell is-occupied" ' +
+    'data-drag-zone="board" data-drag-row="9" data-drag-col="2"></button>' +
+    '<button class="board-cell is-empty" data-row="8" data-col="2"></button></div>'
+  );
+  const document = dom.window.document;
+  const wrap = document.getElementById('wrap');
+  const source = wrap.children[0];
+  const target = wrap.children[1];
+  source.getBoundingClientRect = () => ({
+    left: 0, top: 0, right: 28, bottom: 28, width: 28, height: 28
+  });
+  document.elementFromPoint = () => target;
+  const previousWindow = global.window;
+  const previousDocument = global.document;
+  global.window = dom.window;
+  global.document = document;
+  try {
+    const { app, board } = makeBoard();
+    app.els = { boardWrap: wrap, board: wrap, stage3: { hidden: false } };
+    app.boardView.initialized = true;
+    app.game.stages['3'].placements = [{ row: 9, col: 2, letter: 'H' }];
+    board.onBoardPointerDown({
+      button: 0,
+      pointerId: 1,
+      pointerType: 'touch',
+      clientX: 10,
+      clientY: 10,
+      target: source
+    });
+    board.onPointerMove({
+      pointerId: 1,
+      clientX: 30,
+      clientY: 30,
+      preventDefault() {}
+    });
+    assert.ok(app.drag);
+    board.onPointerUp({ pointerId: 1 });
+    assert.deepStrictEqual(app.game.stages['3'].placements, [
+      { row: 8, col: 2, letter: 'H' }
+    ]);
+  } finally {
+    global.window = previousWindow;
+    global.document = previousDocument;
+    dom.window.close();
+  }
 });
 
 test('applyDragDrop rejects invalid or no-op drops', () => {

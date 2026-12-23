@@ -177,15 +177,6 @@
                   <span class="stage3-try" aria-hidden="true"></span>
                 </span>
               </div>
-              <p class="stage-instructions">
-                Can you make the best Scrabble play over three rounds?
-              </p>
-            </div>
-            <div class="stage3-status" id="stage3-status">
-              <span class="sr-only" id="stage3-round">1</span>
-              <span class="stage3-target" id="stage3-target" hidden>
-                Target <strong id="stage3-target-value">0</strong>
-              </span>
             </div>
             <div class="board-panel">
               <div class="board-wrap" id="scrabble-board-wrap" aria-label="Zoomable Scrabble board">
@@ -198,6 +189,7 @@
               </div>
               <div id="stage3-input">
                 <div class="hand" id="rack-3" data-drop-zone="rack" aria-label="Your rack"></div>
+                <p class="stage3-hint-text" id="stage3-hint-text" hidden></p>
                 <div class="dojo-controls">
                   <div class="controls-row">
                     <button type="button" id="btn-backspace-3" aria-label="Remove last tile">
@@ -218,8 +210,8 @@
                       Play
                     </button>
                   </div>
-                  <div class="controls-row" id="stage3-giveup-row">
-                    <button type="button" id="btn-give-up-3" class="danger">Give up</button>
+                  <div class="controls-row" id="stage3-hint-row">
+                    <button type="button" id="btn-hint-3">Hint</button>
                   </div>
                 </div>
               </div>
@@ -228,7 +220,6 @@
               <div class="result-tiles" id="stage3-result-tiles"></div>
               <ul class="result-breakdown" id="stage3-result-breakdown"></ul>
               <p class="result-sub" id="stage3-result-target"></p>
-              <p class="result-sub" id="stage3-result-hint" hidden></p>
               <div class="controls-row">
                 <button type="button" id="btn-next-round-3" class="primary">
                   Try again

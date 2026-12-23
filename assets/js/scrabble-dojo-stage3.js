@@ -26,10 +26,50 @@
     return !!(last && last.round === s3.round);
   }
 
+  function placementsFormContinuousLine(seedBoard, placements) {
+    if (!placements || !placements.length) return false;
+    var first = placements[0];
+    var sameRow = placements.every(function (p) { return p.row === first.row; });
+    var sameCol = placements.every(function (p) { return p.col === first.col; });
+    if (!sameRow && !sameCol) return false;
+    var combined = {};
+    Object.keys(seedBoard || {}).forEach(function (key) {
+      combined[key] = seedBoard[key];
+    });
+    placements.forEach(function (p) {
+      combined[p.row + ',' + p.col] = p.letter;
+    });
+    var min;
+    var max;
+    if (sameRow) {
+      min = first.col;
+      max = first.col;
+      placements.forEach(function (p) {
+        if (p.col < min) min = p.col;
+        if (p.col > max) max = p.col;
+      });
+      for (var c = min; c <= max; c++) {
+        if (!combined[first.row + ',' + c]) return false;
+      }
+    } else {
+      min = first.row;
+      max = first.row;
+      placements.forEach(function (p) {
+        if (p.row < min) min = p.row;
+        if (p.row > max) max = p.row;
+      });
+      for (var r = min; r <= max; r++) {
+        if (!combined[r + ',' + first.col]) return false;
+      }
+    }
+    return true;
+  }
+
   function completedWordCells(seedBoard, placements, dict, boardSize) {
     var marked = {};
     if (!dict || typeof dict.has !== 'function') return marked;
     if (!placements || !placements.length) return marked;
+    if (!placementsFormContinuousLine(seedBoard, placements)) return marked;
     var combined = {};
     Object.keys(seedBoard).forEach(function (key) {
       combined[key] = seedBoard[key];
@@ -233,7 +273,7 @@
     return ghost;
   }
 
-  function renderBoard(ctx, s3, disabled) {
+  function renderBoard(ctx, s3, disabled, play) {
     var app = ctx.app;
     var boardEl = app.els.board;
     boardEl.innerHTML = '';
@@ -242,12 +282,20 @@
     s3.placements.forEach(function (p) {
       placedByKey[p.row + ',' + p.col] = p;
     });
-    var wordCells = completedWordCells(
-      seedBoard,
-      s3.placements,
-      app.dict,
-      ctx.R.BOARD_SIZE
-    );
+    var wordCells = play
+      ? completedWordCells(seedBoard, s3.placements, app.dict, ctx.R.BOARD_SIZE)
+      : {};
+    var orbRow = -1;
+    var orbCol = -1;
+    Object.keys(wordCells).forEach(function (key) {
+      var parts = key.split(',');
+      var r = Number(parts[0]);
+      var c = Number(parts[1]);
+      if (r > orbRow || (r === orbRow && c > orbCol)) {
+        orbRow = r;
+        orbCol = c;
+      }
+    });
     var wordOutline = wordOutlineImage(wordCells, ctx.R.BOARD_SIZE);
     if (wordOutline) {
       boardEl.style.setProperty('--word-outline', wordOutline);
@@ -255,8 +303,9 @@
       boardEl.style.removeProperty('--word-outline');
     }
     var ghostByKey = {};
-    if (s3.round === 3 && !s3.endedBy) {
-      app.puzzle.stage3.hints.forEach(function (h) {
+    if (!s3.endedBy && (s3.hintsShown || 0) >= 2) {
+      var hints = app.puzzle.stage3.hints || [];
+      hints.forEach(function (h) {
         ghostByKey[h.row + ',' + h.col] = h.letter;
       });
     }
@@ -322,6 +371,13 @@
             return function () { onBoardCellClick(ctx, r, c); };
           })(row, col));
         }
+        if (play && row === orbRow && col === orbCol) {
+          var orb = document.createElement('span');
+          orb.className = 'play-value-orb';
+          orb.setAttribute('aria-hidden', 'true');
+          orb.textContent = String(play.score);
+          cell.appendChild(orb);
+        }
         boardEl.appendChild(cell);
       }
     }
@@ -378,7 +434,7 @@
       { label: words.length === 1 ? 'Word' : 'Words', value: words.join(', ') || '—' },
       { label: 'Base score', value: record.baseScore + ' pts' },
       { label: 'Bingo bonus', value: record.bingo ? '+50 pts' : 'None' },
-      { label: 'Round ' + record.round + ' score', value: record.score + ' pts', total: true }
+      { label: 'Score', value: record.score + ' pts', total: true }
     ]);
     var bestPlayMessage = 'You found the best play!';
     if (isBest) {
@@ -391,21 +447,36 @@
     }
     app.els.stage3ResultTarget.textContent = isBest
       ? bestPlayMessage
-      : 'Not bad! The best word has a base score of ' + app.puzzle.stage3.target +
-        ', try again?';
-    app.els.stage3ResultHint.hidden = isBest || record.round !== 2;
-    if (!isBest && record.round === 2) {
-      app.els.stage3ResultHint.textContent =
-        'Round 3 includes hint tiles to get you started.';
-    }
+      : "There's a better play.";
     app.els.stage3ResultSecondary.hidden = isBest;
+    var s3 = app.game.stages['3'];
+    var hasNextHint = (s3.hintsShown || 0) < hintLimit(app);
     if (isBest) {
       app.els.btnNextRound3.textContent = 'View results';
     } else if (record.round >= 3) {
       app.els.btnNextRound3.textContent = 'Finish';
+    } else if (hasNextHint) {
+      app.els.btnNextRound3.textContent = 'Try again with hint';
     } else {
       app.els.btnNextRound3.textContent = 'Try again';
     }
+  }
+
+  function previewPlay(ctx, s3) {
+    var app = ctx.app;
+    if (!app.derived || !s3.placements.length) return null;
+    var result = ctx.R.validatePlay(
+      app.derived.stage3SeedBoard,
+      s3.placements,
+      app.derived.trayLetters,
+      app.dict
+    );
+    if (!result.ok) return null;
+    return {
+      baseScore: result.baseScore,
+      bingo: result.bingo,
+      score: ctx.R.roundScore(result.baseScore, result.bingo)
+    };
   }
 
   function render(ctx) {
@@ -413,8 +484,8 @@
     var s3 = app.game.stages['3'];
     var locked = roundLocked(s3);
     var ended = !!s3.endedBy;
+    var preview = ended ? null : previewPlay(ctx, s3);
 
-    app.els.stage3Round.textContent = s3.round;
     if (app.els.stage3Tries) {
       var attemptsUsed = Math.max(0, s3.rounds ? s3.rounds.length : 0);
       var triesDots = app.els.stage3Tries.querySelectorAll('.stage3-try');
@@ -426,15 +497,20 @@
         attemptsUsed + ' of 3 tries used'
       );
     }
-    app.els.stage3Target.hidden = !s3.targetRevealed;
-    if (app.els.stage3Status) app.els.stage3Status.hidden = !s3.targetRevealed;
-    app.els.stage3TargetValue.textContent = app.puzzle.stage3.target;
 
     app.els.stage3Input.hidden = locked || ended;
     app.els.stage3Result.hidden = !locked;
-    app.els.stage3GiveUpRow.hidden = locked || ended;
+    if (app.els.stage3HintRow) app.els.stage3HintRow.hidden = locked || ended;
+    if (app.els.stage3HintText) {
+      var showHintText = !locked && !ended && (s3.hintsShown || 0) > 0;
+      app.els.stage3HintText.hidden = !showHintText;
+      if (showHintText) {
+        app.els.stage3HintText.textContent =
+          'Hint: A score of ' + app.puzzle.stage3.target + ' pts is possible';
+      }
+    }
 
-    renderBoard(ctx, s3, locked || ended);
+    renderBoard(ctx, s3, locked || ended, preview);
     ctx.board.layoutBoardView(false);
 
     if (!locked && !ended) {
@@ -443,6 +519,9 @@
       app.els.btnClear3.disabled = !s3.placements.length;
       app.els.btnShuffle3.disabled = s3.rack.length < 2;
       app.els.btnLock3.disabled = !s3.placements.length;
+      if (app.els.btnHint3) {
+        app.els.btnHint3.disabled = (s3.hintsShown || 0) >= hintLimit(app);
+      }
     } else if (locked) {
       renderResult(ctx, s3.rounds[s3.rounds.length - 1]);
     }
@@ -575,6 +654,8 @@
         return 'Those letters are not available in your rack.';
       case 'not-a-line':
         return 'Place all tiles in a single row or column.';
+      case 'not-continuous':
+        return 'Place all tiles in one continuous line.';
       case 'disconnected':
         return 'Connect your play to the seed word.';
       case 'isolated-tile':
@@ -624,11 +705,21 @@
 
     if (s3.round === 3) {
       end(ctx, 'locked');
-      ctx.toast('Round 3 locked — daily challenge complete.');
+      ctx.toast('Play locked — daily challenge complete.');
     } else {
       ctx.commit();
-      ctx.toast('Round ' + s3.round + ' locked — ' + score + ' pts');
+      ctx.toast('Play locked — ' + score + ' pts');
     }
+  }
+
+  function hintLimit(app) {
+    var hints = app.puzzle.stage3.hints || [];
+    return hints.length ? 2 : 1;
+  }
+
+  function revealNextHint(app, s3) {
+    var shown = Math.max(0, s3.hintsShown || 0);
+    if (shown < hintLimit(app)) s3.hintsShown = shown + 1;
   }
 
   function continueRound(ctx) {
@@ -643,10 +734,47 @@
     }
     if (s3.round >= 3) return;
     s3.round += 1;
+    revealNextHint(app, s3);
     s3.rack = app.derived.trayLetters.slice();
     s3.placements = [];
     app.selectedRackIndex = null;
     ctx.commit();
+    if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+  }
+
+  function useHint(ctx) {
+    var app = ctx.app;
+    if (!isPlayable(ctx)) return;
+    var s3 = app.game.stages['3'];
+    var shown = Math.max(0, s3.hintsShown || 0);
+    if (shown >= hintLimit(app)) {
+      ctx.toast('No more hints available.', 'error');
+      return;
+    }
+    var usedRound = s3.round;
+    s3.rounds.push({
+      round: usedRound,
+      word: '',
+      words: [],
+      baseScore: 0,
+      bingo: false,
+      multiplier: 1,
+      score: 0,
+      placements: [],
+      forfeited: true
+    });
+    app.selectedRackIndex = null;
+    s3.hintsShown = shown + 1;
+    if (usedRound >= 3) {
+      end(ctx, 'locked');
+      ctx.toast('Hint revealed — daily challenge complete.');
+      return;
+    }
+    s3.round = usedRound + 1;
+    s3.rack = app.derived.trayLetters.slice();
+    s3.placements = [];
+    ctx.commit();
+    ctx.toast('Hint revealed.');
     if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
   }
 
@@ -656,8 +784,7 @@
     if (app.game.stages['3'].endedBy) return;
     ctx.openConfirm({
       title: 'Give up Stage 3?',
-      message:
-        'Your last locked round score will be kept (or 0 if you have not locked a round). Today\'s challenge will be complete and locked.',
+      message: "Today's challenge will be complete and locked.",
       okLabel: 'Give up',
       danger: true,
       onConfirm: function () {
@@ -680,6 +807,7 @@
     shuffleRack: shuffleRack,
     lock: lock,
     continueRound: continueRound,
+    useHint: useHint,
     askGiveUp: askGiveUp
   };
 });

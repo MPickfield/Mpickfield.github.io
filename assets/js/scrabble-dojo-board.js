@@ -11,7 +11,6 @@
   'use strict';
 
   var DRAG_THRESHOLD = 6;
-  var LONG_PRESS_MS = 360;
   var BOARD_MAX_ZOOM = 3;
   var BOARD_INITIAL_MAX_ZOOM = 2;
 
@@ -727,7 +726,7 @@
       var touchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
       var meta = dragMetaForTarget(e.target);
       if (meta && meta.zone === 'board' && canStartDrag(meta)) {
-        var pending = {
+        app.dragPending = {
           pointerId: e.pointerId,
           sourceEl: meta.el,
           meta: meta,
@@ -735,26 +734,9 @@
           startY: e.clientY,
           lastX: e.clientX,
           lastY: e.clientY,
-          longPress: touchLike,
-          timer: null,
           pointerType: e.pointerType,
           board: true
         };
-        app.dragPending = pending;
-        if (touchLike) {
-          pending.timer = setTimeout(function () {
-            if (app.dragPending !== pending) return;
-            if (!app.boardPointers[pending.pointerId]) return;
-            app.dragPending = null;
-            startTileDrag(
-              pending.pointerId,
-              pending.lastX,
-              pending.lastY,
-              pending.sourceEl,
-              pending.meta
-            );
-          }, LONG_PRESS_MS);
-        }
       } else if (!touchLike) {
         app.boardPan = {
           pointerId: e.pointerId,
@@ -793,33 +775,15 @@
         var dx = e.clientX - pending.startX;
         var dy = e.clientY - pending.startY;
         if (Math.hypot(dx, dy) >= DRAG_THRESHOLD) {
-          if (pending.longPress && pending.timer) {
-            clearTimeout(pending.timer);
-            app.dragPending = null;
-            if (pending.pointerType === 'mouse') {
-              app.boardPan = {
-                pointerId: pending.pointerId,
-                lastX: e.clientX,
-                lastY: e.clientY,
-                startX: pending.startX,
-                startY: pending.startY,
-                moved: true
-              };
-              panBoardBy(dx, dy);
-              app.suppressClickUntil = Date.now() + 350;
-              e.preventDefault();
-            }
-          } else {
-            app.dragPending = null;
-            startTileDrag(
-              pending.pointerId,
-              e.clientX,
-              e.clientY,
-              pending.sourceEl,
-              pending.meta
-            );
-            e.preventDefault();
-          }
+          app.dragPending = null;
+          startTileDrag(
+            pending.pointerId,
+            e.clientX,
+            e.clientY,
+            pending.sourceEl,
+            pending.meta
+          );
+          e.preventDefault();
         }
         return;
       }

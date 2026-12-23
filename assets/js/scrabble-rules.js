@@ -250,6 +250,22 @@
     Object.keys(existing).forEach(function (k) { combined[k] = existing[k]; });
     Object.keys(newCells).forEach(function (k) { combined[k] = newCells[k]; });
 
+    // Placements must form one unbroken line, using existing tiles for any gaps.
+    var lineFixed = sameRow ? newList[0].row : newList[0].col;
+    var lineMin = Infinity;
+    var lineMax = -Infinity;
+    for (i = 0; i < newList.length; i++) {
+      var linePos = sameRow ? newList[i].col : newList[i].row;
+      if (linePos < lineMin) lineMin = linePos;
+      if (linePos > lineMax) lineMax = linePos;
+    }
+    for (var lineStep = lineMin; lineStep <= lineMax; lineStep++) {
+      var lineKey = sameRow
+        ? cellKey(lineFixed, lineStep)
+        : cellKey(lineStep, lineFixed);
+      if (!combined[lineKey]) return fail('not-continuous');
+    }
+
     // Connectivity: every new tile plus at least one existing tile must be in
     // the same orthogonally-connected mass.
     var first = newList[0];

@@ -18,7 +18,7 @@ function check(name, fn) {
 
 // Small test lexicon: only the words needed by the fixtures below.
 const TEST_DICT = new Set([
-  'CAT', 'CATS', 'SCAT', 'SCARLET', 'AR', 'SA', 'TA', 'AT',
+  'CAT', 'CATS', 'SCAT', 'SCARLET', 'AR', 'SA', 'TA', 'AT', 'HA', 'ER',
   'XYLENE'
 ]);
 
@@ -169,6 +169,17 @@ check('validatePlay: rejects not-a-line', () => {
   );
   assert.strictEqual(res.ok, false);
   assert.strictEqual(res.reason, 'not-a-line');
+});
+
+check('validatePlay: rejects disjoint placements with a gap', () => {
+  const res = rules.validatePlay(
+    { '8,3': 'A', '10,3': 'R' },
+    [{ row: 8, col: 2, letter: 'H' }, { row: 10, col: 2, letter: 'E' }],
+    ['H', 'E', 'C', 'A', 'T', 'S', 'R'],
+    TEST_DICT
+  );
+  assert.strictEqual(res.ok, false);
+  assert.strictEqual(res.reason, 'not-continuous');
 });
 
 check('validatePlay: rejects disconnected play', () => {
